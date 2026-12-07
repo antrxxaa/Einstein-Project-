@@ -1,0 +1,2987 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Einstein — Olimpiade Matematika & Sains SD (OSN · KMNR · KSNR)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230ea5e9%22/%3E%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%236366f1%22/%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f59e0b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.16%22/%3E%3Ctext%20x%3D%22256%22%20y%3D%22295%22%20font-size%3D%22185%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%3EE%3Dmc%C2%B2%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0ea5e9" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Nunito', 'sans-serif'],
+            sans: ['Nunito', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            bgdark: '#0F172A',
+            cardbg: '#1E293B',
+            borderdark: '#334155'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px),
+        radial-gradient(rgba(245, 158, 11, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    html.dark body {
+      background-image:
+        radial-gradient(rgba(56, 189, 248, 0.09) 1px, transparent 1px),
+        radial-gradient(rgba(129, 140, 248, 0.07) 1px, transparent 1px);
+    }
+    h1, h2, h3, .font-display { font-family: 'Fredoka', 'Nunito', sans-serif; }
+
+    /* Tactile 3D Kid-Friendly Button */
+    .btn-pop {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    .btn-pop:hover { transform: translateY(-2px); filter: brightness(1.03); }
+    .btn-pop:active { transform: translateY(2px) scale(0.97); }
+
+    /* Floating Background Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(6deg); }
+    }
+    @keyframes floatRev {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(14px) rotate(-8deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 0.9; transform: scale(1.18); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg) scale(1.08); }
+      75% { transform: rotate(10deg) scale(1.08); }
+    }
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes xpFloatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      40% { opacity: 1; transform: translate(-50%, -28px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -72px) scale(0.95); }
+    }
+    @keyframes stripeMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 36px 0; }
+    }
+
+    .anim-float { animation: floatSlow 6s ease-in-out infinite; }
+    .anim-float-rev { animation: floatRev 7.5s ease-in-out infinite; }
+    .anim-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    .anim-pop { animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-slide { animation: slideUpFade 0.26s ease-out forwards; }
+    .anim-wiggle:hover { animation: wiggle 0.5s ease-in-out; }
+    .anim-bounce-soft { animation: bounceSoft 2.6s ease-in-out infinite; }
+
+    .progress-striped {
+      background-image: linear-gradient(45deg, rgba(255,255,255,0.28) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.28) 75%, transparent 75%, transparent);
+      background-size: 36px 36px;
+      animation: stripeMove 1.4s linear infinite;
+    }
+
+    /* 3D Flip Card */
+    .flip-scene { perspective: 1000px; }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 195px;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      border-radius: 1.5rem;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    .xp-floater {
+      position: fixed;
+      z-index: 95;
+      pointer-events: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      animation: xpFloatUp 1.15s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.35); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-sky-50 via-amber-50/70 to-emerald-50/80 dark:from-bgdark dark:via-slate-900 dark:to-indigo-950 text-slate-800 dark:text-slate-100 min-h-screen pb-24 md:pb-8 relative">
+
+  <!-- Decorative Animated Math & Science Background Symbols -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none">
+    <div class="absolute top-10 left-8 font-display font-bold text-4xl text-sky-400/30 dark:text-sky-400/15 anim-float">π ≈ 3,14</div>
+    <div class="absolute top-24 right-14 text-3xl opacity-35 dark:opacity-20 anim-twinkle">⚛️</div>
+    <div class="absolute bottom-28 left-12 font-display font-bold text-3xl text-amber-500/25 dark:text-amber-400/15 anim-float-rev">∑ a²+b²=c²</div>
+    <div class="absolute top-1/2 right-8 text-4xl opacity-25 dark:opacity-15 anim-float">🔬</div>
+    <div class="absolute bottom-20 right-1/4 text-3xl opacity-25 dark:opacity-15 anim-twinkle">📐</div>
+    <div class="absolute top-2/3 left-1/3 font-display font-bold text-2xl text-emerald-500/20 dark:text-emerald-400/10 anim-float">√144 = 12</div>
+    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-300/25 dark:bg-sky-600/10 blur-3xl"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-300/25 dark:bg-indigo-600/10 blur-3xl"></div>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-[85] w-full h-full"></canvas>
+
+  <div class="relative z-10 max-w-6xl mx-auto md:grid md:grid-cols-[252px_1fr] gap-5 p-3.5 md:p-5">
+
+    <!-- Sidebar (Desktop) & Bottom Nav (Mobile) -->
+    <aside class="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-cardbg/95 backdrop-blur-md border-t-2 md:border-t-0 md:border-2 border-sky-200 dark:border-borderdark md:static md:rounded-3xl p-2 md:p-4 flex md:flex-col justify-around md:justify-start gap-1.5 overflow-x-auto shadow-xl md:shadow-sky-200/50 dark:shadow-none">
+      <!-- Desktop Brand Logo with Custom Inline SVG Prof. Einstein Owl -->
+      <div class="hidden md:flex items-center gap-2.5 px-2 pb-3 mb-1 border-b-2 border-dashed border-sky-100 dark:border-borderdark">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-amber-500 flex items-center justify-center shadow-md shrink-0 anim-bounce-soft">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" aria-hidden="true">
+            <circle cx="32" cy="34" r="22" fill="#fef3c7"/>
+            <path d="M13 22 L20 10 L27 20 Z" fill="#d97706"/>
+            <path d="M51 22 L44 10 L37 20 Z" fill="#d97706"/>
+            <circle cx="24" cy="31" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+            <circle cx="40" cy="31" r="8" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="32" y1="31" x2="32" y2="31" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="24" cy="31" r="3.2" fill="#0f172a"/>
+            <circle cx="40" cy="31" r="3.2" fill="#0f172a"/>
+            <polygon points="32,37 28,43 36,43" fill="#f59e0b"/>
+            <path d="M23 50 L32 46 L41 50 L32 54 Z" fill="#0ea5e9"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-base leading-tight text-sky-600 dark:text-sky-400">Project Einstein</div>
+          <div class="text-[11px] font-extrabold text-amber-600 dark:text-amber-400">OSN · KMNR · KSNR SD</div>
+        </div>
+      </div>
+
+      <!-- Desktop Interactive Account Profile Button -->
+      <button onclick="openProfileModal()" class="hidden md:flex items-center gap-3 p-2.5 mb-2 rounded-2xl bg-gradient-to-r from-sky-50 to-amber-50 dark:from-slate-800 dark:to-slate-800/80 border-2 border-sky-200 dark:border-slate-700 hover:border-amber-400 text-left btn-pop">
+        <div id="deskAvatarWrap" class="relative w-12 h-12 rounded-2xl flex items-center justify-center text-2xl bg-white dark:bg-slate-900 ring-2 ring-amber-400 shrink-0 shadow-sm anim-wiggle">
+          <span id="deskAvatarEmoji">🦉</span>
+          <span id="deskMoodBadge" class="absolute -bottom-1.5 -right-1.5 text-sm">🌟</span>
+        </div>
+        <div class="min-w-0">
+          <div id="deskProfileName" class="font-display font-bold text-sm truncate">Einstein Junior</div>
+          <div id="deskRankBadge" class="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-300 truncate">🌱 Ilmuwan Muda</div>
+          <div id="deskAccountTag" class="text-[11px] font-bold truncate text-amber-600 dark:text-amber-400">Kelas 3-4 · OSN-M</div>
+        </div>
+      </button>
+
+      <button onclick="switchDesk('front')" data-nav="front" class="nav-btn btn-pop px-3 py-2.5 rounded-2xl text-left text-xs md:text-sm font-bold bg-sky-500 text-white shadow-md shadow-sky-300/50 shrink-0">🏠 Beranda</button>
+      <button onclick="switchDesk('exam')" data-nav="exam" class="nav-btn btn-pop px-3 py-2.5 rounded-2xl text-left text-xs md:text-sm font-bold shrink-0">🎯 Ujian & Drilling</button>
+      <button onclick="switchDesk('kurs')" data-nav="kurs" class="nav-btn btn-pop px-3 py-2.5 rounded-2xl text-left text-xs md:text-sm font-bold shrink-0">📚 Materi & Rumus</button>
+      <button onclick="switchDesk('lab')" data-nav="lab" class="nav-btn btn-pop px-3 py-2.5 rounded-2xl text-left text-xs md:text-sm font-bold shrink-0">🧮 Lab & Skor</button>
+      <button onclick="switchDesk('calendar')" data-nav="calendar" class="nav-btn btn-pop px-3 py-2.5 rounded-2xl text-left text-xs md:text-sm font-bold shrink-0">📅 Jadwal 75H</button>
+      <button onclick="switchDesk('vocab')" data-nav="vocab" class="nav-btn btn-pop px-3 py-2.5 rounded-2xl text-left text-xs md:text-sm font-bold shrink-0">🗂️ Kartu Rumus</button>
+      <button onclick="switchDesk('notes')" data-nav="notes" class="nav-btn btn-pop px-3 py-2.5 rounded-2xl text-left text-xs md:text-sm font-bold shrink-0">📝 Catatan</button>
+
+      <div class="hidden md:block mt-auto pt-3 border-t border-sky-100 dark:border-borderdark">
+        <button onclick="openProfileModal()" class="w-full btn-pop py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-900 text-xs font-extrabold shadow-md border-b-4 border-amber-600">
+          ⚙️ Atur Kelas & Kategori
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="space-y-4">
+      <header class="bg-white/95 dark:bg-cardbg/95 backdrop-blur-md border-2 border-sky-200 dark:border-borderdark rounded-3xl p-4 space-y-3 shadow-lg shadow-sky-200/40 dark:shadow-none">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="openProfileModal()" class="md:hidden relative w-12 h-12 rounded-2xl flex items-center justify-center text-2xl bg-sky-50 dark:bg-slate-800 ring-2 ring-amber-400 shrink-0 btn-pop" id="mobAvatarWrap">
+              <span id="mobAvatarEmoji">🦉</span>
+              <span id="mobMoodBadge" class="absolute -bottom-1 -right-1 text-xs">🌟</span>
+            </button>
+            <div>
+              <h1 id="deskTitle" class="text-xl md:text-2xl font-display font-bold leading-tight bg-gradient-to-r from-sky-600 via-indigo-600 to-amber-500 dark:from-sky-400 dark:via-indigo-300 dark:to-amber-300 bg-clip-text text-transparent">Beranda Project Einstein</h1>
+              <p id="headerMoodLine" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Einstein Junior · Hari 1 · Kelas 3-4 SD · OSN Matematika</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span id="xpBadge" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white font-display font-bold shadow-sm">⭐ 0 XP</span>
+            <button onclick="toggleSfx()" id="sfxBtn" class="btn-pop px-2.5 py-1.5 rounded-xl bg-sky-100 dark:bg-slate-800 text-sky-700 dark:text-sky-300 font-bold">🔔 SFX: ON</button>
+            <button onclick="toggleLowEnergy()" id="energyBtn" class="btn-pop px-2.5 py-1.5 rounded-xl bg-amber-100 dark:bg-slate-800 text-amber-800 dark:text-amber-300 font-bold">Mode Santai: OFF</button>
+            <button onclick="toggleTheme()" id="themeBtn" class="btn-pop px-2.5 py-1.5 rounded-xl bg-indigo-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 font-bold">🌙 Malam</button>
+            <button onclick="exportData()" class="btn-pop px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-borderdark font-bold">💾 Backup</button>
+            <button onclick="document.getElementById('restoreIn').click()" class="btn-pop px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-borderdark font-bold">📂 Restore</button>
+            <input type="file" id="restoreIn" accept=".json" class="hidden" onchange="importData(event)" />
+          </div>
+        </div>
+
+        <!-- Account Class & Competition Category Switcher Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t-2 border-dashed border-sky-100 dark:border-borderdark text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400">🎓 Akun Siswa:</span>
+            <select id="quickKelas" onchange="quickSwitchAccount()" class="px-3 py-1.5 rounded-2xl bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200 border-2 border-sky-300 dark:border-sky-700 font-extrabold cursor-pointer">
+              <option value="Kelas 1-2">🐣 Kelas 1–2 SD (Level 1 · 7–8th)</option>
+              <option value="Kelas 3-4">🦊 Kelas 3–4 SD (Level 2 · 9–10th)</option>
+              <option value="Kelas 5-6">🦉 Kelas 5–6 SD (Level 3 · 11–12th)</option>
+            </select>
+            <select id="quickKategori" onchange="quickSwitchAccount()" class="px-3 py-1.5 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200 border-2 border-amber-300 dark:border-amber-700 font-extrabold cursor-pointer">
+              <option value="OSN-M">📐 OSN Matematika SD</option>
+              <option value="OSN-S">🔬 OSN IPA / Sains SD</option>
+              <option value="KMNR">🧠 KMNR (Matematika Nalaria)</option>
+              <option value="KSNR">🌿 KSNR (Sains Nalaria)</option>
+              <option value="ALL">🌟 Semua Bidang (Math + Sains)</option>
+            </select>
+            <select id="quickTrack" onchange="quickSwitchAccount()" class="px-3 py-1.5 rounded-2xl bg-emerald-50 dark:bg-slate-800 border-2 border-emerald-200 dark:border-borderdark font-bold cursor-pointer">
+              <option value="Dasar & Logika">🌱 Dasar & Logika</option>
+              <option value="Babak Penyisihan">⚡ Babak Penyisihan</option>
+              <option value="Final Olimpiade">🏆 Final Olimpiade</option>
+            </select>
+          </div>
+          <span id="quickFormatPill" class="text-[11px] px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-extrabold">OSN-M: 30 Soal · 60 Menit</span>
+        </div>
+
+        <!-- Study Timer + Focus Sound Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t-2 border-dashed border-sky-100 dark:border-borderdark text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="pomoClock" class="font-display text-lg font-bold px-3 py-1 rounded-2xl bg-indigo-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300">15:00</span>
+            <select id="pomoDurSelect" onchange="changePomoDuration()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-borderdark font-bold">
+              <option value="900">⏱️ 15 Menit (Sprint)</option>
+              <option value="1500">⏱️ 25 Menit (Pomodoro)</option>
+              <option value="600">⏱️ 10 Menit (Kilat)</option>
+            </select>
+            <button id="pomoMainBtn" onclick="togglePomodoro()" class="btn-pop px-3.5 py-1.5 rounded-2xl bg-emerald-500 text-white font-extrabold border-b-4 border-emerald-700">▶ Mulai Fokus</button>
+            <button onclick="restartPomodoro()" class="btn-pop px-3 py-1.5 rounded-2xl bg-slate-200 dark:bg-slate-800 font-bold">↺ Ulang</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="soundSelect" onchange="changeSound()" class="px-3 py-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-borderdark font-bold">
+              <option value="none">🔇 Musik Fokus: Off</option>
+              <option value="rain">🌧️ Hujan Lembut</option>
+              <option value="ocean">🌊 Ombak Pantai</option>
+              <option value="binaural">🎧 Fokus Otak (10Hz)</option>
+            </select>
+            <button id="soundToggleBtn" onclick="toggleAudioManual()" class="btn-pop px-3 py-1.5 rounded-2xl bg-sky-100 dark:bg-slate-800 text-sky-700 dark:text-sky-300 font-extrabold">Putar</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- FRONT DESK (BERANDA) -->
+      <section id="desk-front" class="desk anim-slide space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white/95 dark:bg-cardbg border-2 border-orange-200 dark:border-borderdark rounded-3xl p-4 shadow-md shadow-orange-100/50 dark:shadow-none">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-extrabold text-orange-500">🔥 STREAK HARIAN (<span id="streakLvlTag">Kelas 3-4</span>)</span>
+              <span class="text-xl anim-bounce-soft">🔥</span>
+            </div>
+            <div id="streakVal" class="text-3xl font-display font-bold text-orange-500 mt-1">0 Hari</div>
+            <div id="streakStatus" class="text-xs font-semibold mt-1 text-slate-500 dark:text-slate-400">Selesaikan 1 misi hari ini ya!</div>
+          </div>
+
+          <div class="bg-white/95 dark:bg-cardbg border-2 border-sky-200 dark:border-borderdark rounded-3xl p-4 shadow-md shadow-sky-100/50 dark:shadow-none">
+            <div id="activeProgLabel" class="text-xs font-extrabold text-sky-600 dark:text-sky-400">⭐ PROGRES OSN-M (KELAS 3-4)</div>
+            <div id="lvlPct" class="text-3xl font-display font-bold text-sky-600 dark:text-sky-400 mt-1">0%</div>
+            <div class="w-full h-3.5 bg-sky-100 dark:bg-slate-800 rounded-full mt-2 overflow-hidden p-0.5">
+              <div id="lvlBar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full progress-striped transition-all duration-500" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white/95 dark:bg-cardbg border-2 border-emerald-200 dark:border-borderdark rounded-3xl p-4 shadow-md shadow-emerald-100/50 dark:shadow-none">
+            <div class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">🏆 PENGUASAAN MATERI & RUMUS</div>
+            <div id="allPct" class="text-3xl font-display font-bold text-emerald-600 dark:text-emerald-400 mt-1">0%</div>
+            <div class="w-full h-3.5 bg-emerald-100 dark:bg-slate-800 rounded-full mt-2 overflow-hidden p-0.5">
+              <div id="allBar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 rounded-full progress-striped transition-all duration-500" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam & Drilling Quick Launch + Daily Science/Math Fact Spinner -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 text-white rounded-3xl p-5 flex flex-col justify-between gap-3 shadow-lg shadow-indigo-300/40 dark:shadow-none">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold bg-white/20 px-3 py-1 rounded-full uppercase tracking-wider">🎯 Simulasi Lomba Resmi & Drilling</span>
+              <div id="frontExamBannerTitle" class="font-display font-bold text-lg mt-2">OSN Matematika SD — 30 Soal (60 Menit)</div>
+              <p id="frontExamBannerRule" class="text-xs text-sky-100 mt-1">Format Asli: PG (+4 / -1 / 0) + Isian Singkat (+5 / 0) · Tersedia Mode Drilling s.d. 50 Soal!</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchDesk('exam'); setExamSubTab('exam')" class="btn-pop px-4 py-2.5 rounded-2xl bg-amber-400 text-slate-900 font-display font-bold text-xs border-b-4 border-amber-600 shadow">🔒 Simulasi Lomba</button>
+              <button onclick="switchDesk('exam'); setExamSubTab('drilling')" class="btn-pop px-4 py-2.5 rounded-2xl bg-emerald-400 text-slate-900 font-display font-bold text-xs border-b-4 border-emerald-600 shadow">⚡ Drilling (Max 50 Soal)</button>
+            </div>
+          </div>
+
+          <!-- Daily Eureka Fact / Formula Spinner -->
+          <div class="bg-gradient-to-br from-amber-100 via-yellow-50 to-sky-100 dark:from-slate-800 dark:to-indigo-950 border-2 border-amber-300 dark:border-amber-600/40 rounded-3xl p-5 flex flex-col justify-between gap-3 shadow-md">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-extrabold text-amber-700 dark:text-amber-300 uppercase">💡 Rumus & Fakta Eureka Hari Ini!</span>
+              <button onclick="spinLuckyFact()" class="btn-pop px-3 py-1 rounded-xl bg-amber-400 text-slate-900 text-xs font-extrabold border-b-2 border-amber-600">🔄 Putar Fakta</button>
+            </div>
+            <div class="flex items-center justify-between gap-3 bg-white/85 dark:bg-slate-900/75 rounded-2xl p-3.5 border border-amber-200 dark:border-slate-700">
+              <div class="min-w-0">
+                <div id="luckyFactTitle" class="font-display text-lg font-bold text-indigo-600 dark:text-sky-300">Trik Jumlah Bilangan 1 s.d. N</div>
+                <div id="luckyFactBody" class="text-xs font-bold text-slate-600 dark:text-slate-300 mt-0.5">Jumlah 1 + 2 + ... + n = n × (n + 1) ÷ 2. Contoh: 1 s.d. 10 = 10 × 11 ÷ 2 = 55!</div>
+              </div>
+              <button onclick="claimEurekaXp()" class="btn-pop shrink-0 px-3 py-2 rounded-2xl bg-sky-500 text-white text-xs font-extrabold border-b-4 border-sky-700 shadow">⭐ +5 XP</button>
+            </div>
+            <div class="text-[11px] font-bold text-amber-800/80 dark:text-amber-200/80">Pelajari trik cepat & fakta sains unik sesuai kelas dan kategori akunmu!</div>
+          </div>
+        </div>
+
+        <!-- Today's Mission -->
+        <div class="bg-white/95 dark:bg-cardbg border-2 border-emerald-200 dark:border-borderdark rounded-3xl p-5 shadow-md">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <h2 id="missionTitle" class="font-display text-lg font-bold text-emerald-700 dark:text-emerald-400">🚀 Misi Hari 1 · Kelas 3-4 · OSN-M</h2>
+            <span id="modePill" class="text-xs px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-extrabold">Dasar & Logika</span>
+          </div>
+          <div id="missionList" class="space-y-2.5 text-sm"></div>
+        </div>
+
+        <!-- 75-Day Heatmap -->
+        <div class="bg-white/95 dark:bg-cardbg border-2 border-sky-200 dark:border-borderdark rounded-3xl p-5 shadow-md">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <h2 id="heatmapTitle" class="font-display text-lg font-bold text-sky-700 dark:text-sky-300">🌟 Peta Bintang 75 Hari (Kelas 3-4 · OSN-M)</h2>
+            <div class="flex gap-3 text-xs font-bold text-slate-500 dark:text-slate-400">
+              <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded-md bg-emerald-400 inline-block"></span>Selesai Semua</span>
+              <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded-md bg-amber-400 inline-block"></span>Sebagian</span>
+            </div>
+          </div>
+          <div id="heatmapGrid" class="grid grid-cols-10 sm:grid-cols-15 gap-1.5"></div>
+        </div>
+      </section>
+
+      <!-- UJIAN & DRILLING DESK -->
+      <section id="desk-exam" class="desk hidden anim-slide space-y-4">
+        <!-- LOBBY -->
+        <div id="examLobby" class="space-y-4">
+          <!-- Mode Selector Tabs -->
+          <div class="bg-white/95 dark:bg-cardbg border-2 border-sky-200 dark:border-borderdark rounded-3xl p-2 grid grid-cols-3 gap-2 shadow-md">
+            <button onclick="setExamSubTab('exam')" id="subtab-exam" class="btn-pop py-3 px-3 rounded-2xl text-xs sm:text-sm font-display font-bold bg-rose-500 text-white shadow">
+              🔒 Mode Exam (Format Lomba)
+            </button>
+            <button onclick="setExamSubTab('santuy')" id="subtab-santuy" class="btn-pop py-3 px-3 rounded-2xl text-xs sm:text-sm font-display font-bold text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800">
+              ☕ Mode Santuy (Bisa Pause)
+            </button>
+            <button onclick="setExamSubTab('drilling')" id="subtab-drilling" class="btn-pop py-3 px-3 rounded-2xl text-xs sm:text-sm font-display font-bold text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800">
+              ⚡ Drilling (Max 50 Soal)
+            </button>
+          </div>
+
+          <!-- SUBPANEL 1: MODE EXAM (OFFICIAL FORMATS) -->
+          <div id="subpanel-exam" class="space-y-4">
+            <div class="bg-white/95 dark:bg-cardbg border-2 border-rose-200 dark:border-borderdark rounded-3xl p-5 space-y-3 shadow-md">
+              <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 uppercase">🔒 Simulasi Resmi Sesuai Aturan Lomba</span>
+                  <h2 class="font-display text-xl font-bold mt-1.5 text-slate-800 dark:text-white">Pilih Format Lomba Olimpiade SD (<span id="examLobbyKelasTag">Kelas 3-4</span>)</h2>
+                </div>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Tanpa Pause · Pembahasan lengkap muncul setelah ujian selesai</span>
+              </div>
+              <div id="officialFormatsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1"></div>
+            </div>
+          </div>
+
+          <!-- SUBPANEL 2: MODE SANTUY (PAUSABLE) -->
+          <div id="subpanel-santuy" class="hidden space-y-4">
+            <div class="bg-white/95 dark:bg-cardbg border-2 border-amber-300 dark:border-borderdark rounded-3xl p-5 space-y-4 shadow-md">
+              <div class="flex items-center gap-3">
+                <!-- Kiki si Rubah Sains SVG -->
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 64 64" class="w-10 h-10" aria-hidden="true">
+                    <polygon points="14,26 20,8 30,22" fill="#f97316"/>
+                    <polygon points="50,26 44,8 34,22" fill="#f97316"/>
+                    <circle cx="32" cy="34" r="19" fill="#fb923c"/>
+                    <path d="M14 36 Q32 48 50 36 Q46 52 32 53 Q18 52 14 36 Z" fill="#fff7ed"/>
+                    <circle cx="25" cy="32" r="2.8" fill="#0f172a"/>
+                    <circle cx="39" cy="32" r="2.8" fill="#0f172a"/>
+                    <circle cx="32" cy="39" r="3" fill="#0f172a"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">☕ Mode Santuy · Bebas Tekanan</span>
+                  <h2 class="font-display text-xl font-bold text-slate-800 dark:text-white mt-0.5">Latihan Santai (Bisa di-Pause Kapan Saja)</h2>
+                </div>
+              </div>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Cocok untuk pemanasan! Timer bisa dihentikan sementara saat istirahat, dan pembahasan lengkap ditampilkan setelah semua soal dikumpulkan.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div>
+                  <label class="font-extrabold text-slate-600 dark:text-slate-300 block mb-1">Kelas SD</label>
+                  <select id="santuyKelas" class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-200 dark:border-borderdark font-bold">
+                    <option value="Kelas 1-2">Kelas 1–2 SD</option>
+                    <option value="Kelas 3-4">Kelas 3–4 SD</option>
+                    <option value="Kelas 5-6">Kelas 5–6 SD</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-extrabold text-slate-600 dark:text-slate-300 block mb-1">Kategori Lomba</label>
+                  <select id="santuyKat" class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-200 dark:border-borderdark font-bold">
+                    <option value="ALL">Semua Bidang (Math + Sains)</option>
+                    <option value="OSN-M">OSN Matematika SD</option>
+                    <option value="OSN-S">OSN IPA / Sains SD</option>
+                    <option value="KMNR">KMNR (Matematika Nalaria)</option>
+                    <option value="KSNR">KSNR (Sains Nalaria)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-extrabold text-slate-600 dark:text-slate-300 block mb-1">Jumlah Soal</label>
+                  <select id="santuyCount" class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-200 dark:border-borderdark font-bold">
+                    <option value="10">10 Soal (20 Menit)</option>
+                    <option value="20" selected>20 Soal (40 Menit)</option>
+                    <option value="30">30 Soal (60 Menit)</option>
+                    <option value="50">50 Soal (90 Menit)</option>
+                  </select>
+                </div>
+              </div>
+              <button onclick="startSantuySession()" class="w-full sm:w-auto btn-pop px-6 py-3 rounded-2xl bg-amber-400 text-slate-900 font-display font-bold text-sm border-b-4 border-amber-600 shadow">☕ Mulai Mode Santuy →</button>
+            </div>
+          </div>
+
+          <!-- SUBPANEL 3: MODE DRILLING (MAX 50 SOAL + INSTANT EXPLANATION PER QUESTION) -->
+          <div id="subpanel-drilling" class="hidden space-y-4">
+            <div class="bg-white/95 dark:bg-cardbg border-2 border-emerald-300 dark:border-borderdark rounded-3xl p-5 space-y-4 shadow-md">
+              <div class="flex flex-wrap justify-between items-start gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 uppercase">⚡ Drilling Kilat · Maksimal 50 Soal</span>
+                  <h2 class="font-display text-xl font-bold text-slate-800 dark:text-white mt-1">Drilling Soal + Langsung Pembahasan Tiap 1 Soal!</h2>
+                </div>
+                <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">+10 XP tiap jawaban benar!</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pilih jumlah soal sesukamu (1 sampai maksimal 50 soal). Begitu kamu menjawab 1 soal dan menekan <strong>Submit Jawaban</strong>, Prof. Einstein Owl langsung membuka pembahasan & trik cepatnya!</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label class="font-extrabold text-slate-600 dark:text-slate-300 block mb-1">Pilih Kelas SD</label>
+                  <select id="drillKelas" class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-200 dark:border-borderdark font-bold">
+                    <option value="Kelas 1-2">🐣 Kelas 1–2 SD (Pemula)</option>
+                    <option value="Kelas 3-4">🦊 Kelas 3–4 SD (Madya)</option>
+                    <option value="Kelas 5-6">🦉 Kelas 5–6 SD (Utama)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="font-extrabold text-slate-600 dark:text-slate-300 block mb-1">Pilih Kategori / Bidang</label>
+                  <select id="drillKat" class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-200 dark:border-borderdark font-bold">
+                    <option value="ALL">🌟 Semua Bidang (Math + Sains)</option>
+                    <option value="OSN-M">📐 OSN Matematika SD</option>
+                    <option value="OSN-S">🔬 OSN IPA / Sains SD</option>
+                    <option value="KMNR">🧠 KMNR (Matematika Nalaria)</option>
+                    <option value="KSNR">🌿 KSNR (Sains Nalaria)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Slider + Quick Presets (Max 50 Soal) -->
+              <div class="p-4 rounded-2xl bg-emerald-50/80 dark:bg-slate-800/80 border-2 border-emerald-200 dark:border-emerald-800 space-y-3">
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                  <label for="drillRange" class="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">🎯 Jumlah Soal Drilling (Maksimal 50 Soal):</label>
+                  <span id="drillCountDisplay" class="font-display text-xl font-bold px-3.5 py-1 rounded-2xl bg-emerald-500 text-white shadow">15 Soal</span>
+                </div>
+                <input id="drillRange" type="range" min="1" max="50" value="15" oninput="syncDrillSlider(this.value)" class="w-full accent-emerald-500 cursor-pointer h-2.5 rounded-lg" />
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="syncDrillSlider(5)" class="btn-pop px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-700 text-xs font-extrabold">5 Soal</button>
+                  <button type="button" onclick="syncDrillSlider(10)" class="btn-pop px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-700 text-xs font-extrabold">10 Soal</button>
+                  <button type="button" onclick="syncDrillSlider(20)" class="btn-pop px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-700 text-xs font-extrabold">20 Soal</button>
+                  <button type="button" onclick="syncDrillSlider(30)" class="btn-pop px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 dark:border-slate-700 text-xs font-extrabold">30 Soal</button>
+                  <button type="button" onclick="syncDrillSlider(50)" class="btn-pop px-3 py-1.5 rounded-xl bg-amber-400 text-slate-900 border-b-2 border-amber-600 text-xs font-extrabold">🔥 50 Soal (Max)</button>
+                </div>
+              </div>
+
+              <button onclick="startDrillingSession()" class="w-full sm:w-auto btn-pop px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-sm border-b-4 border-emerald-700 shadow-lg">⚡ Mulai Drilling Sekarang →</button>
+            </div>
+          </div>
+
+          <!-- Exam & Drilling History -->
+          <div class="bg-white/95 dark:bg-cardbg border-2 border-indigo-200 dark:border-borderdark rounded-3xl p-5 shadow-md">
+            <h3 class="font-display font-bold text-base mb-2 text-indigo-700 dark:text-indigo-300">🏅 Riwayat Nilai Ujian & Drilling Kamu</h3>
+            <div id="examHistoryList" class="space-y-2 text-xs text-slate-500 dark:text-slate-400">Belum ada riwayat latihan. Yuk mulai simulasi atau drilling!</div>
+          </div>
+        </div>
+
+        <!-- EXAM & SANTUY RUNNER -->
+        <div id="examRunner" class="hidden space-y-4">
+          <div class="bg-white/95 dark:bg-cardbg border-2 border-sky-300 dark:border-borderdark rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3 sticky top-2 z-20 shadow-xl">
+            <div>
+              <div id="exRunTitle" class="font-display font-bold text-base text-sky-700 dark:text-sky-300">OSN Matematika SD</div>
+              <div id="exRunMeta" class="text-xs font-extrabold text-rose-500">🔒 Mode Exam · PG (+4 / -1 / 0) · Isian (+5 / 0)</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="exProgressPill" class="px-3 py-1 rounded-xl bg-sky-100 dark:bg-slate-800 text-sky-700 dark:text-sky-300 text-xs font-extrabold">Terjawab: 0/30</span>
+              <span id="exTimer" class="font-display text-lg font-bold px-3.5 py-1 rounded-2xl bg-amber-100 dark:bg-slate-800 text-amber-700 dark:text-amber-300">01:00:00</span>
+              <button id="exPauseBtn" onclick="toggleExamPause()" class="hidden btn-pop px-3.5 py-1.5 rounded-2xl bg-amber-400 text-slate-900 text-xs font-extrabold border-b-4 border-amber-600">⏸ Pause</button>
+              <button onclick="openSubmitConfirm()" class="btn-pop px-4 py-1.5 rounded-2xl bg-emerald-500 text-white text-xs font-extrabold border-b-4 border-emerald-700">✓ Kumpulkan & Nilai</button>
+              <button onclick="exitExam()" class="btn-pop px-3 py-1.5 rounded-xl bg-rose-100 dark:bg-slate-800 text-rose-600 text-xs font-extrabold">✕</button>
+            </div>
+          </div>
+
+          <!-- Paused Banner (Mode Santuy) -->
+          <div id="exPausedBanner" class="hidden p-8 text-center rounded-3xl bg-amber-100/95 dark:bg-amber-900/25 border-2 border-amber-400 space-y-3">
+            <div class="text-4xl">🦊☕</div>
+            <div class="text-2xl font-display font-bold text-amber-700 dark:text-amber-300">Kiki si Rubah Sains Sedang Istirahat!</div>
+            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Timer berhenti sementara. Tarik napas dalam, minum air putih, lalu klik lanjut jika sudah siap!</p>
+            <button onclick="toggleExamPause()" class="btn-pop px-5 py-2.5 rounded-2xl bg-amber-400 text-slate-900 text-sm font-extrabold border-b-4 border-amber-600">▶ Lanjutkan Latihan</button>
+          </div>
+
+          <!-- Active Exam Workspace -->
+          <div id="exActiveWorkspace" class="grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-4 items-start">
+            <div id="exSingleQuestionCard" class="bg-white/95 dark:bg-cardbg border-2 border-sky-200 dark:border-borderdark rounded-3xl p-5 space-y-4 shadow-md"></div>
+
+            <!-- Question Navigator Palette -->
+            <div class="bg-white/95 dark:bg-cardbg border-2 border-sky-200 dark:border-borderdark rounded-3xl p-4 space-y-3 shadow-md">
+              <div class="font-display font-bold text-sm text-sky-700 dark:text-sky-300">🧭 Peta Nomor Soal</div>
+              <div id="exNavGrid" class="grid grid-cols-5 gap-1.5"></div>
+              <div class="space-y-1 text-[11px] font-bold text-slate-500 dark:text-slate-400 pt-2 border-t border-sky-100 dark:border-slate-700">
+                <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Sudah Dijawab</div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</div>
+                <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-100 dark:bg-slate-800 border border-sky-300 inline-block"></span> Belum Dijawab</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DRILLING RUNNER (1 QUESTION AT A TIME + INSTANT EXPLANATION) -->
+        <div id="drillingRunner" class="hidden space-y-4">
+          <div class="bg-white/95 dark:bg-cardbg border-2 border-emerald-300 dark:border-borderdark rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-md">
+            <div>
+              <span class="text-[11px] font-extrabold text-emerald-600 dark:text-emerald-400 uppercase">⚡ Mode Drilling · Langsung Pembahasan</span>
+              <div id="drillRunTitle" class="font-display font-bold text-base text-slate-800 dark:text-white">Soal 1 dari 15</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="drillScorePill" class="px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-extrabold">Benar: 0 · Salah: 0</span>
+              <button onclick="finishDrillingEarly()" class="btn-pop px-3.5 py-1.5 rounded-2xl bg-indigo-500 text-white text-xs font-extrabold border-b-2 border-indigo-700">📊 Rekap</button>
+              <button onclick="exitDrilling()" class="btn-pop px-3 py-1.5 rounded-xl bg-rose-100 dark:bg-slate-800 text-rose-600 text-xs font-extrabold">✕</button>
+            </div>
+          </div>
+
+          <div class="w-full h-3 bg-emerald-100 dark:bg-slate-800 rounded-full overflow-hidden p-0.5">
+            <div id="drillProgBar" class="h-full bg-gradient-to-r from-emerald-400 to-sky-500 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+
+          <div id="drillCardBox" class="bg-white/95 dark:bg-cardbg border-2 border-sky-200 dark:border-borderdark rounded-3xl p-5 space-y-4 shadow-lg"></div>
+        </div>
+
+        <!-- RESULT & STEP-BY-STEP EXPLANATION SCREEN -->
+        <div id="examResultBox" class="hidden bg-white/95 dark:bg-cardbg border-2 border-emerald-400 rounded-3xl p-5 md:p-6 space-y-4 shadow-xl anim-pop">
+          <div class="flex flex-wrap justify-between items-start gap-3">
+            <div>
+              <span id="exResBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 uppercase">🏆 Hasil Simulasi</span>
+              <h2 id="exResTitle" class="font-display text-2xl font-bold mt-1.5">Skor Akhir Kamu</h2>
+              <p id="exResRuleInfo" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="retryWrongBtn" onclick="retryWrongQuestions()" class="hidden btn-pop px-4 py-2 rounded-2xl bg-amber-400 text-slate-900 text-xs font-extrabold border-b-4 border-amber-600">🔁 Ulangi Soal Salah (Drilling)</button>
+              <button onclick="closeExamResult()" class="btn-pop px-4 py-2 rounded-2xl bg-sky-500 text-white text-xs font-extrabold border-b-4 border-sky-700">← Kembali ke Lobby</button>
+            </div>
+          </div>
+
+          <div id="exResSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t-2 border-dashed border-sky-100 dark:border-borderdark">
+            <h3 class="font-display font-bold text-base text-sky-700 dark:text-sky-300">📖 Pembahasan Lengkap Setiap Soal</h3>
+            <div class="flex gap-1.5 text-xs">
+              <button onclick="filterResultReview('all')" id="revFilter-all" class="px-3 py-1 rounded-xl bg-sky-500 text-white font-extrabold">Semua</button>
+              <button onclick="filterResultReview('wrong')" id="revFilter-wrong" class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">Salah / Kosong</button>
+              <button onclick="filterResultReview('correct')" id="revFilter-correct" class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">Benar Saja</button>
+            </div>
+          </div>
+          <div id="exResReview" class="space-y-3 max-h-[34rem] overflow-y-auto pr-1 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- MATERI & RUMUS DESK -->
+      <section id="desk-kurs" class="desk hidden anim-slide space-y-4">
+        <div class="bg-white/95 dark:bg-cardbg border-2 border-sky-200 dark:border-borderdark rounded-3xl p-5 space-y-4 shadow-md">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h2 id="kursHeading" class="font-display font-bold text-xl text-sky-700 dark:text-sky-300">📚 Materi & Rumus Olimpiade SD</h2>
+              <p id="kursSubtitle" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">Filter berdasarkan kelas dan kategori lomba untuk mempelajari konsep inti.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <select id="kursFilterKelas" onchange="renderKursDesk()" class="px-3 py-1.5 rounded-2xl bg-sky-100 dark:bg-slate-800 text-sky-800 dark:text-sky-200 text-xs font-extrabold">
+                <option value="ALL">Semua Kelas SD</option>
+                <option value="Kelas 1-2">Kelas 1–2 SD</option>
+                <option value="Kelas 3-4">Kelas 3–4 SD</option>
+                <option value="Kelas 5-6">Kelas 5–6 SD</option>
+              </select>
+              <select id="kursFilterKat" onchange="renderKursDesk()" class="px-3 py-1.5 rounded-2xl bg-amber-100 dark:bg-slate-800 text-amber-800 dark:text-amber-200 text-xs font-extrabold">
+                <option value="ALL">Semua Kategori</option>
+                <option value="OSN-M">OSN Matematika</option>
+                <option value="OSN-S">OSN IPA / Sains</option>
+                <option value="KMNR">KMNR Nalaria</option>
+                <option value="KSNR">KSNR Nalaria</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="kursMetaBox" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+          <div id="kursSyllabusList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- LAB CORETAN & KALKULATOR SKOR LOMBA -->
+      <section id="desk-lab" class="desk hidden anim-slide space-y-4">
+        <div class="bg-white/95 dark:bg-cardbg border-2 border-indigo-200 dark:border-borderdark rounded-3xl p-5 space-y-3 shadow-md">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h2 class="font-display font-bold text-lg text-indigo-700 dark:text-indigo-300">🧮 Papan Coretan & Langkah Penyelesaian</h2>
+            <span class="text-xs px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 font-extrabold">Simbol Cepat Math & Sains</span>
+          </div>
+          <div id="symbolBtns" class="flex flex-wrap gap-1.5"></div>
+          <textarea id="scratchBox" rows="5" placeholder="Tulis coretan hitungan, rumus, atau langkah logikamu di sini..." class="w-full p-3.5 rounded-2xl bg-sky-50/70 dark:bg-slate-800 border-2 border-sky-200 dark:border-borderdark text-sm font-mono focus:outline-none focus:border-indigo-400"></textarea>
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <button onclick="document.getElementById('scratchBox').value=''" class="btn-pop px-3.5 py-2 rounded-2xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">🗑️ Bersihkan</button>
+            <button onclick="saveScratchToNotes()" class="btn-pop px-4 py-2 rounded-2xl bg-indigo-500 text-white text-xs font-extrabold border-b-4 border-indigo-700">📝 Simpan ke Catatan</button>
+          </div>
+        </div>
+
+        <!-- Official Olympiad Score Calculator -->
+        <div class="bg-white/95 dark:bg-cardbg border-2 border-emerald-200 dark:border-borderdark rounded-3xl p-5 space-y-3 shadow-md">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h2 class="font-display font-bold text-lg text-emerald-700 dark:text-emerald-300">🏅 Kalkulator Skor Resmi OSN / KMNR / KSNR</h2>
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">PG: +4 / -1 / 0 · Isian OSN: +5 / 0</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+            <div>
+              <label class="font-bold text-slate-500">Format Lomba</label>
+              <select id="calcFormat" class="w-full mt-1 p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark font-bold">
+                <option value="OSN-M">OSN Matematika (25 PG + 5 Isian)</option>
+                <option value="OSN-S">OSN Sains (35 PG + 5 Isian)</option>
+                <option value="KMNR">KMNR (25 PG)</option>
+                <option value="KSNR">KSNR (30 PG)</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold text-emerald-600">PG Benar (+4)</label>
+              <input id="cPgOk" type="number" min="0" max="40" placeholder="0" class="w-full mt-1 p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark font-bold" />
+            </div>
+            <div>
+              <label class="font-bold text-rose-500">PG Salah (-1)</label>
+              <input id="cPgBad" type="number" min="0" max="40" placeholder="0" class="w-full mt-1 p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark font-bold" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-500">Kosong (0)</label>
+              <input id="cEmpty" type="number" min="0" max="40" placeholder="0" class="w-full mt-1 p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark font-bold" />
+            </div>
+            <div>
+              <label class="font-bold text-indigo-600">Isian Benar (+5)</label>
+              <input id="cShortOk" type="number" min="0" max="10" placeholder="0" class="w-full mt-1 p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark font-bold" />
+            </div>
+          </div>
+          <button onclick="saveOlympiadCalc()" class="btn-pop px-4 py-2 rounded-2xl bg-emerald-500 text-white text-xs font-extrabold border-b-4 border-emerald-700">🌟 Hitung & Simpan Poin Lomba</button>
+          <div id="mockHistory" class="text-xs space-y-2 pt-2"></div>
+        </div>
+      </section>
+
+      <!-- CALENDAR 75H DESK -->
+      <section id="desk-calendar" class="desk hidden anim-slide space-y-4">
+        <div class="bg-white/95 dark:bg-cardbg border-2 border-sky-200 dark:border-borderdark rounded-3xl p-5 shadow-md">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <h2 id="calPlanTitle" class="font-display font-bold text-lg text-sky-700 dark:text-sky-300">📅 Jadwal Latihan 75 Hari</h2>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Progres tiap Kelas & Kategori tersimpan otomatis</span>
+          </div>
+          <div id="calButtons" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+        </div>
+        <div class="bg-white/95 dark:bg-cardbg border-2 border-amber-200 dark:border-borderdark rounded-3xl p-5 space-y-3 shadow-md">
+          <h3 id="calDayHeading" class="font-display font-bold text-base text-amber-700 dark:text-amber-300">Misi Hari 1</h3>
+          <div id="calDayTasks" class="space-y-2 text-sm"></div>
+          <div class="flex gap-2">
+            <input id="customTaskIn" placeholder="Tambah target latihan sendiri untuk hari ini..." class="flex-1 px-3.5 py-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark text-sm font-medium" />
+            <button onclick="addCalTask()" class="btn-pop px-5 py-2.5 rounded-2xl bg-amber-400 text-slate-900 text-xs font-extrabold border-b-4 border-amber-600">+ Tambah</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KARTU RUMUS & KONSEP FLASHCARD DESK -->
+      <section id="desk-vocab" class="desk hidden anim-slide space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white/95 dark:bg-cardbg border-2 border-amber-200 dark:border-borderdark rounded-3xl p-5 text-center space-y-3 shadow-md">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <span id="cardLvlBadge" class="text-xs px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-extrabold">OSN-M</span>
+              <div class="flex gap-1.5">
+                <select id="vocabFilterKat" onchange="cIdx=0;flipped=false;renderVocab()" class="text-xs px-2.5 py-1 rounded-xl bg-sky-100 dark:bg-slate-800 font-extrabold">
+                  <option value="ALL">Semua Bidang</option>
+                  <option value="OSN-M">OSN Matematika</option>
+                  <option value="OSN-S">OSN Sains</option>
+                  <option value="KMNR">KMNR Nalaria</option>
+                  <option value="KSNR">KSNR Nalaria</option>
+                </select>
+                <button onclick="toggleVocabDirection()" id="vocabDirBtn" class="btn-pop text-xs px-2.5 py-1 rounded-xl bg-amber-100 dark:bg-slate-800 text-amber-800 dark:text-amber-300 font-extrabold">⇄ Konsep → Rumus</button>
+              </div>
+            </div>
+
+            <div class="flip-scene cursor-pointer select-none" onclick="flipCard()">
+              <div id="vocabFlipInner" class="flip-card">
+                <div class="flip-face bg-gradient-to-br from-sky-100 via-white to-indigo-100 dark:from-slate-800 dark:to-indigo-950 border-2 border-dashed border-sky-300 dark:border-sky-700 shadow-inner">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-500 mb-1" id="cardFrontTag">Konsep / Pertanyaan</div>
+                  <div id="cardFront" class="font-display text-xl md:text-2xl font-bold text-slate-800 dark:text-white">Luas Segitiga 📐</div>
+                  <div class="text-[11px] font-bold text-slate-400 mt-4">👆 Ketuk kartu untuk melihat rumus & trik!</div>
+                </div>
+                <div class="flip-face flip-back bg-gradient-to-br from-amber-100 via-yellow-50 to-emerald-100 dark:from-indigo-900 dark:to-slate-900 border-2 border-amber-400 shadow-inner">
+                  <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1" id="cardBackTag">Rumus & Contoh</div>
+                  <div id="cardBack" class="font-display text-base md:text-lg font-bold text-indigo-700 dark:text-amber-300"></div>
+                  <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-4">👆 Ketuk lagi untuk kembali</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-1">
+              <button onclick="moveCard(-1)" class="btn-pop px-4 py-2 rounded-2xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold">← Sebelumnya</button>
+              <span id="cardCounter" class="text-xs font-extrabold text-slate-500 dark:text-slate-400">1 / 1</span>
+              <button onclick="moveCard(1)" class="btn-pop px-4 py-2 rounded-2xl bg-sky-500 text-white text-xs font-extrabold border-b-4 border-sky-700">Lanjut →</button>
+            </div>
+          </div>
+
+          <div class="bg-white/95 dark:bg-cardbg border-2 border-emerald-200 dark:border-borderdark rounded-3xl p-5 space-y-2.5 shadow-md">
+            <h2 class="font-display font-bold text-lg text-emerald-700 dark:text-emerald-300">➕ Tambah Kartu Rumus / Fakta Baru</h2>
+            <select id="newVKat" class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark text-sm font-bold">
+              <option value="OSN-M">OSN Matematika SD</option>
+              <option value="OSN-S">OSN IPA / Sains SD</option>
+              <option value="KMNR">KMNR Nalaria</option>
+              <option value="KSNR">KSNR Nalaria</option>
+            </select>
+            <input id="newVWord" placeholder="Nama Konsep / Rumus (contoh: Keliling Lingkaran)" class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark text-sm font-medium" />
+            <input id="newVMean" placeholder="Rumus & Contoh Cepat (contoh: K = π × d atau 2 × π × r)" class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark text-sm font-medium" />
+            <button onclick="addCard()" class="btn-pop px-5 py-2.5 rounded-2xl bg-emerald-500 text-white text-xs font-extrabold border-b-4 border-emerald-700">💾 Simpan Kartu (+5 XP)</button>
+          </div>
+        </div>
+
+        <div class="bg-white/95 dark:bg-cardbg border-2 border-sky-200 dark:border-borderdark rounded-3xl p-5 shadow-md">
+          <h2 class="font-display font-bold text-base mb-2.5 text-sky-700 dark:text-sky-300">📚 Koleksi Kartu Rumus & Sains</h2>
+          <div id="vocabDeckList" class="space-y-2 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- NOTES DESK -->
+      <section id="desk-notes" class="desk hidden anim-slide space-y-4">
+        <div class="bg-white/95 dark:bg-cardbg border-2 border-emerald-200 dark:border-borderdark rounded-3xl p-5 space-y-2.5 shadow-md">
+          <h2 class="font-display font-bold text-lg text-emerald-700 dark:text-emerald-300">📝 Buat Catatan Olimpiade Baru</h2>
+          <select id="noteCat" class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark text-sm font-bold">
+            <option value="Matematika (OSN/KMNR)">📐 Matematika (OSN / KMNR)</option>
+            <option value="Sains / IPA (OSN/KSNR)">🔬 Sains / IPA (OSN / KSNR)</option>
+            <option value="Trik Cepat">⚡ Trik Cepat & Logika</option>
+            <option value="Catatan Salah">🔍 Catatan Soal Salah</option>
+          </select>
+          <input id="noteTitle" placeholder="Judul Catatan (contoh: Trik Menghitung Banyak Jabat Tangan)" class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark text-sm font-medium" />
+          <textarea id="noteBody" rows="3" placeholder="Tulis rumus, cara pengerjaan, atau rangkuman sains di sini..." class="w-full p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark text-sm font-medium"></textarea>
+          <button onclick="saveNote()" class="btn-pop px-5 py-2.5 rounded-2xl bg-emerald-500 text-white text-xs font-extrabold border-b-4 border-emerald-700">💾 Simpan Catatan</button>
+        </div>
+        <div class="bg-white/95 dark:bg-cardbg border-2 border-sky-200 dark:border-borderdark rounded-3xl p-5 space-y-3 shadow-md">
+          <div class="flex justify-between items-center">
+            <h2 class="font-display font-bold text-base text-sky-700 dark:text-sky-300">📒 Catatan Tersimpan</h2>
+            <select id="noteFilter" onchange="renderNotes()" class="p-2 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-borderdark text-xs font-bold">
+              <option value="All">Semua</option>
+              <option value="Matematika (OSN/KMNR)">Matematika (OSN/KMNR)</option>
+              <option value="Sains / IPA (OSN/KSNR)">Sains / IPA (OSN/KSNR)</option>
+              <option value="Trik Cepat">Trik Cepat</option>
+              <option value="Catatan Salah">Catatan Salah</option>
+            </select>
+          </div>
+          <div id="notesContainer" class="space-y-2.5"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ACCOUNT PROFILE & CLASS/CATEGORY MODAL -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-cardbg border-2 border-sky-300 dark:border-borderdark rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl anim-pop max-h-[92vh] overflow-y-auto">
+      <div class="flex justify-between items-center">
+        <h2 class="font-display text-xl font-bold text-sky-600 dark:text-sky-400">🦉 Pengaturan Akun & Kelas</h2>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 font-bold text-lg">×</button>
+      </div>
+      <div>
+        <label class="text-xs font-extrabold text-slate-500 dark:text-slate-400 block mb-2">Pilih Maskot Ilmuwan Favoritmu:</label>
+        <div id="avatarPicker" class="grid grid-cols-8 gap-1.5"></div>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Nama Peserta</label>
+          <input id="pName" type="text" placeholder="Contoh: Arka / Kayla" class="w-full mt-1 px-3.5 py-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-200 dark:border-borderdark text-sm font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Pilih Kelas SD</label>
+            <select id="pKelas" class="w-full mt-1 px-3 py-2 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-200 dark:border-borderdark text-xs font-bold">
+              <option value="Kelas 1-2">Kelas 1–2 SD (Pemula)</option>
+              <option value="Kelas 3-4">Kelas 3–4 SD (Madya)</option>
+              <option value="Kelas 5-6">Kelas 5–6 SD (Utama)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Kategori Lomba</label>
+            <select id="pKategori" class="w-full mt-1 px-3 py-2 rounded-2xl bg-amber-50 dark:bg-slate-800 border-2 border-amber-200 dark:border-borderdark text-xs font-bold">
+              <option value="OSN-M">OSN Matematika SD</option>
+              <option value="OSN-S">OSN IPA / Sains SD</option>
+              <option value="KMNR">KMNR (Matematika Nalaria)</option>
+              <option value="KSNR">KSNR (Sains Nalaria)</option>
+              <option value="ALL">Semua Bidang (Math + Sains)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Tahap Latihan</label>
+            <select id="pTrack" class="w-full mt-1 px-3 py-2 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-200 dark:border-borderdark text-xs font-bold">
+              <option value="Dasar & Logika">Dasar & Logika</option>
+              <option value="Babak Penyisihan">Babak Penyisihan</option>
+              <option value="Final Olimpiade">Final Olimpiade</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-extrabold text-slate-500 dark:text-slate-400">Hari Ke- (1–75)</label>
+            <input id="pDay" type="number" min="1" max="75" class="w-full mt-1 px-3 py-2 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-200 dark:border-borderdark text-sm font-bold" />
+          </div>
+        </div>
+      </div>
+      <button onclick="saveProfile()" class="w-full btn-pop py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-display font-bold text-sm border-b-4 border-indigo-700 shadow">💾 Simpan Pengaturan Akun!</button>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LESSON QUEST MODAL -->
+  <div id="lessonModal" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-3.5">
+    <div class="bg-white dark:bg-cardbg border-2 border-sky-300 dark:border-borderdark rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 space-y-4 shadow-2xl anim-pop">
+      <div class="flex justify-between items-start gap-3">
+        <div>
+          <span id="lBadge" class="text-xs px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-extrabold">MATERI</span>
+          <h2 id="lTitle" class="font-display text-xl font-bold mt-2 text-sky-700 dark:text-sky-300">Judul Materi</h2>
+          <p id="lSummary" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1"></p>
+        </div>
+        <button onclick="closeLesson()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 font-bold text-xl shrink-0">×</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-sky-50 dark:bg-slate-800 text-xs font-extrabold">
+        <button onclick="switchLessonTab('concept')" id="ltab-concept" class="py-2 px-2 rounded-xl bg-sky-500 text-white">📖 Konsep & Rumus</button>
+        <button onclick="switchLessonTab('cards')" id="ltab-cards" class="py-2 px-2 rounded-xl text-slate-500">🗂️ Kartu Rumus</button>
+        <button onclick="switchLessonTab('quiz')" id="ltab-quiz" class="py-2 px-2 rounded-xl text-slate-500">🎮 Uji Pemahaman</button>
+      </div>
+
+      <div id="lpanel-concept" class="space-y-3">
+        <div class="rounded-2xl bg-amber-50/90 dark:bg-slate-900/90 border-2 border-amber-200 dark:border-amber-600/30 p-4 space-y-2.5">
+          <div class="flex justify-between items-center border-b border-amber-200 dark:border-amber-500/20 pb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">📒 Poin Rumus & Trik (Ketuk jika sudah paham!)</span>
+            <span id="lMasteryCount" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">0/0 Paham</span>
+          </div>
+          <div id="lPoints" class="space-y-2 text-sm leading-relaxed"></div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-slate-800/80 border border-indigo-200 dark:border-slate-700 text-xs space-y-1">
+          <div class="font-extrabold text-indigo-600 dark:text-indigo-300">💡 Contoh Soal Olimpiade & Cara Cepat:</div>
+          <div id="lExampleBox" class="text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"></div>
+        </div>
+      </div>
+
+      <div id="lpanel-cards" class="hidden space-y-3 text-center">
+        <div class="flex justify-between items-center text-xs">
+          <span id="lqCardCounter" class="text-slate-500 dark:text-slate-400 font-extrabold">Kartu 1 / 3</span>
+          <button onclick="addLessonCardToVocab()" class="btn-pop px-3 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-extrabold">+ Simpan ke Kartu Rumus</button>
+        </div>
+        <div class="flip-scene cursor-pointer select-none" onclick="flipLessonCard()">
+          <div id="lqFlipInner" class="flip-card">
+            <div class="flip-face bg-gradient-to-br from-sky-100 via-white to-amber-100 dark:from-slate-800 dark:to-indigo-950 border-2 border-sky-300 dark:border-sky-600">
+              <div class="text-[11px] uppercase tracking-wider font-extrabold text-sky-500 mb-2">Konsep</div>
+              <div id="lqFrontText" class="font-display text-xl md:text-2xl font-bold leading-snug"></div>
+              <div class="text-[11px] font-bold text-slate-400 mt-4">👆 Ketuk kartu untuk balik!</div>
+            </div>
+            <div class="flip-face flip-back bg-gradient-to-br from-amber-100 via-yellow-50 to-emerald-100 dark:from-indigo-900 dark:to-slate-900 border-2 border-amber-400">
+              <div class="text-[11px] uppercase tracking-wider font-extrabold text-emerald-600 dark:text-emerald-400 mb-2">Rumus & Trik</div>
+              <div id="lqBackText" class="font-display text-base md:text-lg font-bold leading-snug text-indigo-700 dark:text-amber-300"></div>
+              <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-4">👆 Ketuk lagi untuk kembali</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-between items-center">
+          <button onclick="moveLessonCard(-1)" class="btn-pop px-4 py-2 rounded-2xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold">← Sebelumnya</button>
+          <button onclick="moveLessonCard(1)" class="btn-pop px-4 py-2 rounded-2xl bg-sky-500 text-white text-xs font-extrabold border-b-4 border-sky-700">Lanjut →</button>
+        </div>
+      </div>
+
+      <div id="lpanel-quiz" class="hidden space-y-3">
+        <div class="p-4 rounded-2xl bg-purple-50 dark:bg-slate-800/80 border-2 border-purple-200 dark:border-purple-700 space-y-2.5 text-xs">
+          <div class="font-extrabold text-purple-700 dark:text-purple-300 uppercase">🎮 Kuis Kilat Materi (+10 XP)</div>
+          <div id="lQuizQ" class="font-display text-base font-bold text-slate-800 dark:text-white"></div>
+          <div id="lQuizOpts" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          <div id="lQuizFeedback" class="font-extrabold text-sm"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between items-center gap-2 pt-3 border-t-2 border-dashed border-sky-100 dark:border-borderdark">
+        <button onclick="saveLessonToNotes()" class="btn-pop px-3.5 py-2 rounded-2xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold">+ Simpan ke Catatan</button>
+        <button id="lCompleteBtn" onclick="completeLessonMission()" class="btn-pop px-5 py-2.5 rounded-2xl bg-emerald-500 text-white text-xs font-extrabold border-b-4 border-emerald-700 shadow">🎉 Selesaikan Misi (+20 XP)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM SUBMIT EXAM MODAL -->
+  <div id="submitConfirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-cardbg border-2 border-emerald-400 rounded-3xl max-w-sm w-full p-5 space-y-3 text-center shadow-2xl anim-pop">
+      <div class="text-4xl">🦉📋</div>
+      <h3 class="font-display text-xl font-bold text-slate-800 dark:text-white">Kumpulkan Lembar Jawaban?</h3>
+      <p id="submitConfirmText" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></p>
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button onclick="document.getElementById('submitConfirmModal').classList.add('hidden')" class="btn-pop py-2.5 rounded-2xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold">Cek Lagi</button>
+        <button onclick="document.getElementById('submitConfirmModal').classList.add('hidden'); finishExamSession()" class="btn-pop py-2.5 rounded-2xl bg-emerald-500 text-white text-xs font-extrabold border-b-4 border-emerald-700">✓ Ya, Nilai Sekarang!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-4 right-4 z-[96] hidden px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-extrabold shadow-xl border-2 border-white/40"></div>
+
+  <script>
+    const KELAS_LIST = ['Kelas 1-2', 'Kelas 3-4', 'Kelas 5-6'];
+    const KATEGORI_LIST = ['OSN-M', 'OSN-S', 'KMNR', 'KSNR', 'ALL'];
+
+    const KATEGORI_META = {
+      'OSN-M': {
+        code: 'OSN-M',
+        name: 'OSN Matematika SD',
+        short: 'OSN Matematika',
+        durationMin: 60,
+        pgCount: 25,
+        shortCount: 5,
+        totalQuestions: 30,
+        scoring: { pgCorrect: 4, pgWrong: -1, empty: 0, shortCorrect: 5, shortWrong: 0 },
+        ruleSummary: '30 Soal (25 PG + 5 Isian Singkat) · 60 Menit · PG: +4 / -1 / 0 · Isian: +5 / 0',
+        desc: 'Format resmi Olimpiade Sains Nasional (OSN) Bidang Matematika SD: Bilangan, Geometri, Kombinatorika, dan Pengukuran.'
+      },
+      'OSN-S': {
+        code: 'OSN-S',
+        name: 'OSN IPA / Sains SD',
+        short: 'OSN Sains',
+        durationMin: 60,
+        pgCount: 35,
+        shortCount: 5,
+        totalQuestions: 40,
+        scoring: { pgCorrect: 4, pgWrong: -1, empty: 0, shortCorrect: 5, shortWrong: 0 },
+        ruleSummary: '40 Soal (35 PG + 5 Isian Singkat) · 60 Menit · PG: +4 / -1 / 0 · Isian: +5 / 0',
+        desc: 'Format resmi OSN Bidang IPA SD: Makhluk Hidup & Ekosistem, Anatomi Manusia, Energi & Gaya, Kalor, serta Bumi & Antariksa.'
+      },
+      'KMNR': {
+        code: 'KMNR',
+        name: 'KMNR (Matematika Nalaria Realistik)',
+        short: 'KMNR Nalaria',
+        durationMin: 90,
+        pgCount: 25,
+        shortCount: 0,
+        totalQuestions: 25,
+        scoring: { pgCorrect: 4, pgWrong: -1, empty: 0, shortCorrect: 0, shortWrong: 0 },
+        ruleSummary: '25 Soal Pilihan Ganda Nalaria · 90 Menit · Benar +4, Salah -1, Kosong 0',
+        desc: 'Format resmi Kompetisi Matematika Nalaria Realistik (KPM): Soal cerita kontekstual, pola kreatif, dan pemecahan masalah.'
+      },
+      'KSNR': {
+        code: 'KSNR',
+        name: 'KSNR (Sains Nalaria Realistik)',
+        short: 'KSNR Nalaria',
+        durationMin: 90,
+        pgCount: 30,
+        shortCount: 0,
+        totalQuestions: 30,
+        scoring: { pgCorrect: 4, pgWrong: -1, empty: 0, shortCorrect: 0, shortWrong: 0 },
+        ruleSummary: '30 Soal Pilihan Ganda Nalaria Sains · 90 Menit · Benar +4, Salah -1, Kosong 0',
+        desc: 'Format resmi Kompetisi Sains Nalaria Realistik (KPM): Penalaran eksperimen sains sehari-hari, lingkungan, dan fenomena alam.'
+      },
+      'ALL': {
+        code: 'ALL',
+        name: 'Gabungan OSN & Nalaria (Math + Sains)',
+        short: 'Semua Bidang',
+        durationMin: 60,
+        pgCount: 25,
+        shortCount: 5,
+        totalQuestions: 30,
+        scoring: { pgCorrect: 4, pgWrong: -1, empty: 0, shortCorrect: 5, shortWrong: 0 },
+        ruleSummary: '30 Soal Campuran Math & Sains · 60 Menit · PG: +4 / -1 / 0 · Isian: +5 / 0',
+        desc: 'Latihan lengkap gabungan Matematika dan Sains untuk mengasah ketajaman logika serta wawasan ilmiah siswa SD.'
+      }
+    };
+
+    // --- 65+ UNIQUE OLYMPIAD QUESTIONS (OSN-M, OSN-S, KMNR, KSNR across Kelas 1-2, 3-4, 5-6) ---
+    const QUESTION_BANK = [
+      // ================= KELAS 1-2 (LEVEL 1) =================
+      { id:'q01', kat:'OSN-M', kelas:'Kelas 1-2', topik:'Pola Bilangan', type:'mcq',
+        q:'Perhatikan barisan bilangan berikut: 2, 5, 8, 11, ..., 17. Bilangan yang tepat untuk mengisi titik-titik adalah...',
+        opts:['13', '14', '15', '16'], ans:'14',
+        exp:'Pola barisan selalu bertambah 3 (+3): 2+3=5, 5+3=8, 8+3=11, maka 11+3 = 14.' },
+      { id:'q02', kat:'OSN-M', kelas:'Kelas 1-2', topik:'Logika & Umur', type:'mcq',
+        q:'Umur Rani sekarang 7 tahun, sedangkan umur kakaknya 11 tahun. Berapa jumlah umur mereka 2 tahun lagi?',
+        opts:['18 tahun', '20 tahun', '22 tahun', '24 tahun'], ans:'22 tahun',
+        exp:'2 tahun lagi, Rani berumur 7+2 = 9 tahun dan kakaknya 11+2 = 13 tahun. Jumlahnya = 9 + 13 = 22 tahun. (Atau 18 + 2 + 2 = 22).' },
+      { id:'q03', kat:'KMNR', kelas:'Kelas 1-2', topik:'Penalaran Realistik', type:'mcq',
+        q:'Di sebuah kandang terdapat 4 ekor ayam dan 3 ekor kelinci. Berapa jumlah seluruh kaki hewan di kandang itu?',
+        opts:['14 kaki', '18 kaki', '20 kaki', '22 kaki'], ans:'20 kaki',
+        exp:'Ayam berkaki 2 → 4 × 2 = 8 kaki. Kelinci berkaki 4 → 3 × 4 = 12 kaki. Total = 8 + 12 = 20 kaki.' },
+      { id:'q04', kat:'KMNR', kelas:'Kelas 1-2', topik:'Antrean & Urutan', type:'mcq',
+        q:'Budi berdiri dalam satu barisan lurus. Ia berada di urutan ke-4 dari depan dan urutan ke-6 dari belakang. Ada berapa anak dalam barisan itu?',
+        opts:['8 anak', '9 anak', '10 anak', '11 anak'], ans:'9 anak',
+        exp:'Budi terhitung dua kali (dari depan dan belakang). Jadi jumlah anak = 4 + 6 - 1 = 9 anak.' },
+      { id:'q05', kat:'OSN-M', kelas:'Kelas 1-2', topik:'Geometri Dasar', type:'short',
+        q:'[Isian Singkat] Berapa banyak segitiga yang terlihat pada gambar bintang/bangun yang tersusun dari 4 segitiga kecil di sudut dan 1 segitiga besar di tengah?',
+        ans:'5',
+        exp:'Terdapat 4 segitiga kecil di bagian luar ditambah 1 segitiga utama di bagian dalam = 5 segitiga.' },
+      { id:'q06', kat:'OSN-S', kelas:'Kelas 1-2', topik:'Makhluk Hidup', type:'mcq',
+        q:'Bagian tumbuhan yang berfungsi menyerap air dan zat hara dari dalam tanah adalah...',
+        opts:['Daun', 'Bunga', 'Akar', 'Buah'], ans:'Akar',
+        exp:'Akar tumbuh di dalam tanah dan bertugas menyerap air serta mineral/zat hara untuk dikirim ke batang dan daun.' },
+      { id:'q07', kat:'OSN-S', kelas:'Kelas 1-2', topik:'Wujud Benda', type:'mcq',
+        q:'Es batu yang diletakkan di bawah sinar matahari lama-kelamaan berubah menjadi air. Peristiwa ini disebut...',
+        opts:['Membeku', 'Mencair', 'Menguap', 'Menyublim'], ans:'Mencair',
+        exp:'Perubahan wujud dari padat (es batu) menjadi cair (air) akibat menerima panas disebut mencair.' },
+      { id:'q08', kat:'KSNR', kelas:'Kelas 1-2', topik:'Sains Sehari-hari', type:'mcq',
+        q:'Saat malam hari listrik padam, lilin yang dinyalakan dapat menerangi ruangan karena lilin menghasilkan energi...',
+        opts:['Bunyi dan gerak', 'Cahaya dan panas', 'Listrik dan angin', 'Magnet dan kimia'], ans:'Cahaya dan panas',
+        exp:'Api pada lilin memancarkan energi cahaya (menerangi ruangan) dan energi panas (terasa hangat di dekat api).' },
+      { id:'q09', kat:'KSNR', kelas:'Kelas 1-2', topik:'Hewan & Habitat', type:'mcq',
+        q:'Katak disebut hewan amfibi karena katak dapat hidup di...',
+        opts:['Hutan dan padang pasir', 'Air dan darat', 'Udara dan tanah', 'Kutub dan laut dalam'], ans:'Air dan darat',
+        exp:'Amfibi adalah hewan bertulang belakang yang hidup di dua alam, yaitu di air (saat berudu/berenang) dan di darat.' },
+      { id:'q10', kat:'OSN-M', kelas:'Kelas 1-2', topik:'Operasi Bilangan', type:'mcq',
+        q:'Jika △ + △ + 3 = 15, maka nilai dari △ adalah...',
+        opts:['4', '5', '6', '7'], ans:'6',
+        exp:'△ + △ = 15 - 3 = 12. Karena dua segitiga nilainya sama, maka △ = 12 ÷ 2 = 6.' },
+      { id:'q11', kat:'KMNR', kelas:'Kelas 1-2', topik:'Waktu & Jam', type:'mcq',
+        q:'Sekarang pukul 08.00 pagi. Empat jam lagi Arka akan makan siang. Pukul berapa Arka makan siang?',
+        opts:['11.00', '12.00', '13.00', '14.00'], ans:'12.00',
+        exp:'08.00 + 4 jam = 12.00 siang.' },
+      { id:'q12', kat:'OSN-S', kelas:'Kelas 1-2', topik:'Panca Indera', type:'short',
+        q:'[Isian Singkat] Indra manusia yang digunakan untuk mengecap rasa manis, asin, asam, dan pahit adalah...',
+        ans:'lidah',
+        exp:'Lidah memiliki bintil-bintil pengecap (papila) yang peka terhadap berbagai rasa makanan.' },
+      { id:'q13', kat:'KSNR', kelas:'Kelas 1-2', topik:'Benda & Sifatnya', type:'mcq',
+        q:'Mengapa jas hujan dibuat dari bahan plastik, bukan dari kain katun?',
+        opts:['Plastik lebih berat', 'Plastik tidak tembus air (kedap air)', 'Plastik mudah sobek', 'Plastik menyerap air hujan'], ans:'Plastik tidak tembus air (kedap air)',
+        exp:'Plastik memiliki sifat kedap air (waterproof) sehingga air hujan tidak meresap ke pakaian kita.' },
+      { id:'q14', kat:'OSN-M', kelas:'Kelas 1-2', topik:'Kombinatorika Dasar', type:'mcq',
+        q:'Dari angka 1, 3, dan 5, berapa banyak bilangan 2-angka berbeda yang dapat disusun?',
+        opts:['3 bilangan', '4 bilangan', '6 bilangan', '9 bilangan'], ans:'6 bilangan',
+        exp:'Pilihan puluhan ada 3 angka (1, 3, 5), pilihan satuan sisa 2 angka. Total = 3 × 2 = 6 bilangan (13, 15, 31, 35, 51, 53).' },
+
+      // ================= KELAS 3-4 (LEVEL 2) =================
+      { id:'q15', kat:'OSN-M', kelas:'Kelas 3-4', topik:'Deret Aritmetika', type:'mcq',
+        q:'Hitunglah hasil dari: 1 + 2 + 3 + 4 + ... + 19 + 20 = ...',
+        opts:['190', '200', '210', '220'], ans:'210',
+        exp:'Gunakan rumus Gauss: n × (n + 1) ÷ 2 = 20 × 21 ÷ 2 = 10 × 21 = 210.' },
+      { id:'q16', kat:'OSN-M', kelas:'Kelas 3-4', topik:'Geometri & Keliling', type:'mcq',
+        q:'Sebuah persegi panjang memiliki panjang 14 cm dan lebar 8 cm. Jika keliling persegi panjang tersebut sama dengan keliling sebuah persegi, maka panjang sisi persegi adalah...',
+        opts:['9 cm', '10 cm', '11 cm', '12 cm'], ans:'11 cm',
+        exp:'Keliling persegi panjang = 2 × (14 + 8) = 2 × 22 = 44 cm. Sisi persegi = 44 ÷ 4 = 11 cm.' },
+      { id:'q17', kat:'OSN-M', kelas:'Kelas 3-4', topik:'FPB & KPK', type:'mcq',
+        q:'Lampu A menyala setiap 6 detik sekali, sedangkan lampu B menyala setiap 8 detik sekali. Jika pukul 10.00 keduanya menyala bersamaan, kapan keduanya akan menyala bersamaan lagi?',
+        opts:['10.00 lewat 14 detik', '10.00 lewat 24 detik', '10.00 lewat 36 detik', '10.00 lewat 48 detik'], ans:'10.00 lewat 24 detik',
+        exp:'Cari KPK dari 6 dan 8. Kelipatan 6: 6, 12, 18, 24. Kelipatan 8: 8, 16, 24. KPK = 24 detik.' },
+      { id:'q18', kat:'OSN-M', kelas:'Kelas 3-4', topik:'Pecahan', type:'short',
+        q:'[Isian Singkat] Ibu memotong semangka menjadi 12 bagian sama besar. Ayah memakan 1/4 bagian dan Adik memakan 1/3 bagian. Berapa potong semangka yang tersisa?',
+        ans:'5',
+        exp:'Ayah = 1/4 × 12 = 3 potong. Adik = 1/3 × 12 = 4 potong. Sisa = 12 - (3 + 4) = 5 potong.' },
+      { id:'q19', kat:'KMNR', kelas:'Kelas 3-4', topik:'Penalaran Realistik', type:'mcq',
+        q:'Dalam sebuah ruangan terdapat 8 anak. Jika setiap anak berjabat tangan tepat satu kali dengan setiap anak lainnya, berapa banyak jabat tangan yang terjadi?',
+        opts:['16', '28', '32', '56'], ans:'28',
+        exp:'Rumus jabat tangan n orang = n × (n - 1) ÷ 2 = 8 × 7 ÷ 2 = 28 kali.' },
+      { id:'q20', kat:'KMNR', kelas:'Kelas 3-4', topik:'Logika Timbangan', type:'mcq',
+        q:'Berat 2 apel sama dengan 3 jeruk. Berat 1 jeruk sama dengan 4 stroberi. Berapa banyak stroberi yang beratnya sama dengan 4 apel?',
+        opts:['12 stroberi', '16 stroberi', '24 stroberi', '32 stroberi'], ans:'24 stroberi',
+        exp:'2 apel = 3 jeruk → 4 apel = 6 jeruk. Karena 1 jeruk = 4 stroberi, maka 6 jeruk = 6 × 4 = 24 stroberi.' },
+      { id:'q21', kat:'KMNR', kelas:'Kelas 3-4', topik:'Pola Tanggal', type:'mcq',
+        q:'Jika tanggal 5 Agustus jatuh pada hari Senin, maka tanggal 27 Agustus pada bulan yang sama jatuh pada hari...',
+        opts:['Senin', 'Selasa', 'Rabu', 'Kamis'], ans:'Selasa',
+        exp:'Selisih hari = 27 - 5 = 22 hari. 22 ÷ 7 = 3 minggu sisa 1 hari. 1 hari setelah Senin adalah Selasa.' },
+      { id:'q22', kat:'OSN-S', kelas:'Kelas 3-4', topik:'Daur Hidup Hewan', type:'mcq',
+        q:'Hewan berikut yang mengalami metamorfosis tidak sempurna (tanpa fase pupa/kepompong) adalah...',
+        opts:['Kupu-kupu', 'Nyamuk', 'Belalang', 'Katak'], ans:'Belalang',
+        exp:'Belalang mengalami metamorfosis tidak sempurna: Telur → Nimfa → Belalang dewasa (tidak melewati fase kepompong/pupa).' },
+      { id:'q23', kat:'OSN-S', kelas:'Kelas 3-4', topik:'Gaya & Gerak', type:'mcq',
+        q:'Saat mobil yang melaju kencang tiba-tiba direm mendadak, tubuh penumpang terdorong ke depan. Hal ini terjadi karena sifat...',
+        opts:['Gaya gesek', 'Kelembaman (inersia)', 'Gaya gravitasi', 'Gaya pegas'], ans:'Kelembaman (inersia)',
+        exp:'Hukum I Newton (Kelembaman): benda yang sedang bergerak cenderung mempertahankan keadaan geraknya saat direm mendadak.' },
+      { id:'q24', kat:'OSN-S', kelas:'Kelas 3-4', topik:'Cahaya & Optik', type:'mcq',
+        q:'Pensil yang dicelupkan sebagian ke dalam gelas berisi air bening terlihat seperti patah atau bengkok. Peristiwa ini membuktikan sifat cahaya yaitu...',
+        opts:['Cahaya merambat lurus', 'Cahaya dapat dipantulkan', 'Cahaya dapat dibiaskan', 'Cahaya menembus benda bening'], ans:'Cahaya dapat dibiaskan',
+        exp:'Pembiasan cahaya (refraksi) terjadi ketika cahaya melewati dua medium berbeda kerapatannya (udara ke air).' },
+      { id:'q25', kat:'OSN-S', kelas:'Kelas 3-4', topik:'Energi & Sumber Daya', type:'short',
+        q:'[Isian Singkat] Perubahan energi yang terjadi pada kipas angin listrik saat dinyalakan adalah dari energi listrik menjadi energi...',
+        ans:'gerak',
+        exp:'Motor listrik di dalam kipas mengubah energi listrik menjadi energi gerak (kinetik) untuk memutar baling-baling.' },
+      { id:'q26', kat:'KSNR', kelas:'Kelas 3-4', topik:'Eksperimen Kalor', type:'mcq',
+        q:'Sinta menuangkan air panas ke dalam gelas logam dan gelas plastik secara bersamaan. Setelah 2 menit, gelas logam terasa jauh lebih panas di tangan karena logam bersifat...',
+        opts:['Isolator panas', 'Konduktor panas yang baik', 'Menyerap cahaya', 'Tahan karat'], ans:'Konduktor panas yang baik',
+        exp:'Logam merupakan konduktor (penghantar panas yang baik), sedangkan plastik adalah isolator (penghambat panas).' },
+      { id:'q27', kat:'KSNR', kelas:'Kelas 3-4', topik:'Ekosistem & Rantai Makanan', type:'mcq',
+        q:'Pada rantai makanan: Padi → Tikus → Ular → Elang. Jika populasi ular menurun drastis akibat perburuan, dampak langsung yang terjadi adalah...',
+        opts:['Populasi padi meningkat pesat', 'Populasi tikus meningkat pesat', 'Populasi elang bertambah banyak', 'Tikus langsung punah'], ans:'Populasi tikus meningkat pesat',
+        exp:'Ular adalah predator alami tikus. Jika ular berkurang drastis, tikus tidak punya pemangsa sehingga jumlahnya melonjak.' },
+      { id:'q28', kat:'KSNR', kelas:'Kelas 3-4', topik:'Bunyi & Gelombang', type:'mcq',
+        q:'Mengapa dua astronot yang berada di permukaan Bulan tidak dapat berbicara langsung tanpa alat komunikasi radio?',
+        opts:['Di Bulan terlalu dingin', 'Di Bulan tidak ada udara (hampa udara)', 'Gravitasi Bulan sangat besar', 'Suara terhalang batu Bulan'], ans:'Di Bulan tidak ada udara (hampa udara)',
+        exp:'Bunyi adalah gelombang mekanik yang membutuhkan medium (padat, cair, atau gas/udara) untuk merambat. Bulan hampa udara.' },
+      { id:'q29', kat:'OSN-M', kelas:'Kelas 3-4', topik:'Kecepatan & Jarak', type:'mcq',
+        q:'Ayah mengendarai sepeda motor dengan kecepatan rata-rata 50 km/jam selama 2 jam 30 menit. Berapa jarak yang ditempuh Ayah?',
+        opts:['100 km', '115 km', '125 km', '150 km'], ans:'125 km',
+        exp:'Waktu = 2,5 jam. Jarak = Kecepatan × Waktu = 50 × 2,5 = 125 km.' },
+      { id:'q30', kat:'KMNR', kelas:'Kelas 3-4', topik:'Bilangan & Digit', type:'mcq',
+        q:'Berapa banyak angka 7 yang ditulis jika kita menuliskan semua bilangan bulat dari 1 sampai 80?',
+        opts:['8', '16', '17', '18'], ans:'18',
+        exp:'Sebagai satuan: 7, 17, 27, 37, 47, 57, 67, 77 (ada 8 angka 7). Sebagai puluhan: 70, 71, 72, 73, 74, 75, 76, 77, 78, 79 (ada 10 angka 7). Total = 8 + 10 = 18.' },
+      { id:'q31', kat:'OSN-S', kelas:'Kelas 3-4', topik:'Bumi & Tata Surya', type:'mcq',
+        q:'Terjadinya siang dan malam di Bumi secara bergantian disebabkan oleh peristiwa...',
+        opts:['Revolusi Bumi mengelilingi Matahari', 'Rotasi Bumi pada porosnya', 'Revolusi Bulan mengelilingi Bumi', 'Gerhana Matahari total'], ans:'Rotasi Bumi pada porosnya',
+        exp:'Rotasi Bumi (perputaran Bumi pada sumbunya selama ±24 jam) menyebabkan bagian yang menghadap Matahari mengalami siang dan sebaliknya malam.' },
+      { id:'q32', kat:'KSNR', kelas:'Kelas 3-4', topik:'Adaptasi Tumbuhan', type:'mcq',
+        q:'Tumbuhan kaktus memiliki daun yang termodifikasi menjadi duri-duri kecil dengan tujuan utama untuk...',
+        opts:['Menarik serangga penyerbuk', 'Mengurangi penguapan air', 'Mempercepat fotosintesis', 'Menyimpan cadangan oksigen'], ans:'Mengurangi penguapan air',
+        exp:'Di gurun yang panas dan kering, daun berbentuk duri memperkecil luas permukaan sehingga penguapan air (transpirasi) sangat sedikit.' },
+
+      // ================= KELAS 5-6 (LEVEL 3 / UTAMA) =================
+      { id:'q33', kat:'OSN-M', kelas:'Kelas 5-6', topik:'Teori Bilangan & Sisa Bagi', type:'mcq',
+        q:'Berapakah angka satuan dari hasil perpangkatan 3^2026?',
+        opts:['1', '3', '7', '9'], ans:'9',
+        exp:'Pola satuan pangkat 3 berulang setiap 4 langkah: 3¹=3, 3²=9, 3³=7, 3⁴=1. Bagi pangkat dengan 4: 2026 ÷ 4 = 506 sisa 2. Sisa 2 → angka satuannya 9.' },
+      { id:'q34', kat:'OSN-M', kelas:'Kelas 5-6', topik:'Geometri Luas Arsir', type:'mcq',
+        q:'Sebuah lingkaran memiliki jari-jari 14 cm (π = 22/7). Di dalamnya terdapat persegi terbesar yang keempat titik sudutnya menyentuh keliling lingkaran. Luas daerah di luar persegi namun di dalam lingkaran adalah...',
+        opts:['216 cm²', '224 cm²', '392 cm²', '616 cm²'], ans:'224 cm²',
+        exp:'Luas lingkaran = 22/7 × 14 × 14 = 616 cm². Diagonal persegi = diameter lingkaran = 28 cm. Luas persegi = (d₁ × d₂)/2 = (28 × 28)/2 = 392 cm². Luas arsir = 616 - 392 = 224 cm².' },
+      { id:'q35', kat:'OSN-M', kelas:'Kelas 5-6', topik:'Rata-rata Gabungan', type:'mcq',
+        q:'Nilai rata-rata ulangan Matematika 14 siswa adalah 75. Setelah nilai Arka digabungkan, rata-ratanya naik menjadi 76. Berapakah nilai ulangan Arka?',
+        opts:['85', '88', '90', '92'], ans:'90',
+        exp:'Total awal = 14 × 75 = 1.050. Total baru = 15 × 76 = 1.140. Nilai Arka = 1.140 - 1.050 = 90. (Trik cepat: 76 + 14×1 = 90).' },
+      { id:'q36', kat:'OSN-M', kelas:'Kelas 5-6', topik:'Perbandingan & Debit', type:'short',
+        q:'[Isian Singkat] Keran A dapat mengisi penuh kolam dalam 3 jam, sedangkan keran B dalam 6 jam. Jika kedua keran dibuka bersamaan, berapa jam waktu yang dibutuhkan hingga kolam penuh?',
+        ans:'2',
+        exp:'Dalam 1 jam: Keran A mengisi 1/3 bagian, Keran B mengisi 1/6 bagian. Gabungan = 1/3 + 1/6 = 3/6 = 1/2 bagian per jam. Jadi penuh dalam 2 jam.' },
+      { id:'q37', kat:'OSN-M', kelas:'Kelas 5-6', topik:'Aljabar & Sistem Persamaan', type:'short',
+        q:'[Isian Singkat] Jumlah dua bilangan adalah 45 dan selisih kedua bilangan tersebut adalah 13. Berapakah hasil kali kedua bilangan itu?',
+        ans:'464',
+        exp:'Bilangan besar = (45 + 13) ÷ 2 = 29. Bilangan kecil = (45 - 13) ÷ 2 = 16. Hasil kali = 29 × 16 = 464.' },
+      { id:'q38', kat:'OSN-M', kelas:'Kelas 5-6', topik:'Kombinatorika', type:'mcq',
+        q:'Dari 6 calon pengurus kelas akan dipilih 1 Ketua, 1 Sekretaris, dan 1 Bendahara (tidak boleh rangkap jabatan). Banyak susunan pengurus berbeda yang dapat dibentuk adalah...',
+        opts:['20', '60', '120', '216'], ans:'120',
+        exp:'Gunakan kaidah pencacahan (permutasi): Ketua = 6 pilihan, Sekretaris = 5 pilihan, Bendahara = 4 pilihan. Total = 6 × 5 × 4 = 120 susunan.' },
+      { id:'q39', kat:'KMNR', kelas:'Kelas 5-6', topik:'Penalaran Realistik', type:'mcq',
+        q:'Sebuah toko buku memberikan promo "Beli 3 Gratis 1". Jika harga 1 buku adalah Rp15.000,00 dan Kayla ingin membawa pulang tepat 14 buku, berapa uang minimum yang harus dibayar Kayla?',
+        opts:['Rp150.000,00', 'Rp165.000,00', 'Rp180.000,00', 'Rp210.000,00'], ans:'Rp165.000,00',
+        exp:'1 paket promo = bayar 3 dapat 4 buku. Untuk 14 buku: 3 paket (bayar 9 dapat 12 buku) + beli satuan 2 buku. Total bayar = 9 + 2 = 11 buku × Rp15.000 = Rp165.000,00.' },
+      { id:'q40', kat:'KMNR', kelas:'Kelas 5-6', topik:'Logika & Strategi', type:'mcq',
+        q:'Di dalam kotak gelap terdapat 10 kaus kaki merah, 8 kaus kaki biru, dan 6 kaus kaki kuning. Berapa paling sedikit kaus kaki yang harus diambil tanpa melihat agar DIJAMIN mendapatkan minimal 1 pasang kaus kaki berwarna sama?',
+        opts:['3 kaus kaki', '4 kaus kaki', '11 kaus kaki', '19 kaus kaki'], ans:'4 kaus kaki',
+        exp:'Prinsip Sarang Merpati (Pigeonhole Principle): Ada 3 warna berbeda. Dalam kasus terburuk, 3 pengambilan pertama berbeda warna semua (1 merah, 1 biru, 1 kuning). Pengambilan ke-4 PASTI kembar dengan salah satunya!' },
+      { id:'q41', kat:'KMNR', kelas:'Kelas 5-6', topik:'Geometri Sudut Jam', type:'mcq',
+        q:'Berapakah besar sudut terkecil yang dibentuk oleh jarum pendek dan jarum panjang jam dinding pada pukul 03.30?',
+        opts:['60°', '75°', '80°', '90°'], ans:'75°',
+        exp:'Pada 03.30, jarum panjang di angka 6 (180° dari 12). Jarum pendek di tengah antara 3 dan 4 = 3,5 × 30° = 105°. Selisih sudut = 180° - 105° = 75°.' },
+      { id:'q42', kat:'OSN-S', kelas:'Kelas 5-6', topik:'Sistem Peredaran Darah', type:'mcq',
+        q:'Urutan aliran darah pada peredaran darah kecil manusia yang benar adalah...',
+        opts:[
+          'Bilik kanan → Paru-paru → Serambi kiri',
+          'Bilik kiri → Seluruh tubuh → Serambi kanan',
+          'Serambi kanan → Paru-paru → Bilik kiri',
+          'Bilik kiri → Paru-paru → Serambi kanan'
+        ], ans:'Bilik kanan → Paru-paru → Serambi kiri',
+        exp:'Peredaran darah kecil membawa darah kaya CO₂ dari Bilik Kanan jantung menuju Paru-paru (pertukaran O₂), lalu kembali ke Serambi Kiri.' },
+      { id:'q43', kat:'OSN-S', kelas:'Kelas 5-6', topik:'Listrik & Rangkaian', type:'mcq',
+        q:'Tiga lampu identik dirangkai secara paralel dan dihubungkan ke baterai. Jika salah satu lampu putus/mati, maka keadaan dua lampu lainnya adalah...',
+        opts:['Ikut padam semua', 'Tetap menyala normal', 'Menyala jauh lebih redup', 'Berkedip-kedip lalu mati'], ans:'Tetap menyala normal',
+        exp:'Pada rangkaian paralel, setiap komponen memiliki jalur arus listrik masing-masing yang terhubung langsung ke sumber tegangan.' },
+      { id:'q44', kat:'OSN-S', kelas:'Kelas 5-6', topik:'Pesawat Sederhana', type:'mcq',
+        q:'Sebuah batu seberat 600 N akan diangkat menggunakan tuas (pengungkit) dengan panjang lengan beban 50 cm dan panjang lengan kuasa 150 cm. Gaya kuasa minimum yang diperlukan adalah...',
+        opts:['150 N', '200 N', '300 N', '450 N'], ans:'200 N',
+        exp:'Rumus Tuas: W × Lb = F × Lk → 600 × 50 = F × 150 → 30.000 = 150 F → F = 200 N.' },
+      { id:'q45', kat:'OSN-S', kelas:'Kelas 5-6', topik:'Fotosintesis & Tumbuhan', type:'short',
+        q:'[Isian Singkat] Gas yang dilepaskan tumbuhan ke udara sebagai hasil sampingan proses fotosintesis di siang hari adalah gas...',
+        ans:'oksigen',
+        exp:'Reaksi fotosintesis: 6CO₂ + 6H₂O + cahaya → C₆H₁₂O₆ (glukosa) + 6O₂ (oksigen).' },
+      { id:'q46', kat:'OSN-S', kelas:'Kelas 5-6', topik:'Suhu & Pemuaian', type:'short',
+        q:'[Isian Singkat] Suhu air yang sedang dipanaskan terbaca 60°C pada termometer Celcius. Jika diukur dengan termometer Reamur, suhu air tersebut adalah ... °R.',
+        ans:'48',
+        exp:'Perbandingan C : R = 5 : 4. Maka suhu Reamur = 4/5 × 60°C = 48°R.' },
+      { id:'q47', kat:'KSNR', kelas:'Kelas 5-6', topik:'Penalaran Eksperimen Sains', type:'mcq',
+        q:'Dalam sebuah percobaan, dua gelas berisi air sama banyak diletakkan di tempat terbuka. Gelas P ditutup rapat plastik, sedangkan Gelas Q dibiarkan terbuka. Setelah 3 hari di bawah terik matahari, volume air di Gelas Q berkurang drastis karena...',
+        opts:['Air meresap ke dasar gelas', 'Terjadi penguapan (evaporasi) ke udara', 'Air berubah menjadi oksigen', 'Suhu air membeku'], ans:'Terjadi penguapan (evaporasi) ke udara',
+        exp:'Panas matahari mempercepat gerak molekul air di permukaan terbuka sehingga berubah menjadi uap air (menguap) ke atmosfer.' },
+      { id:'q48', kat:'KSNR', kelas:'Kelas 5-6', topik:'Tekanan & Fluida', type:'mcq',
+        q:'Mengapa paku dibuat memiliki ujung yang sangat runcing, sedangkan ban traktor dibuat sangat lebar?',
+        opts:[
+          'Ujung runcing memperbesar tekanan; ban lebar memperkecil tekanan',
+          'Keduanya untuk memperbesar gaya gravitasi',
+          'Ujung runcing mengurangi gaya gesek udara',
+          'Ban lebar memperbesar tekanan pada tanah'
+        ], ans:'Ujung runcing memperbesar tekanan; ban lebar memperkecil tekanan',
+        exp:'Tekanan P = F / A. Luas bidang tekan (A) kecil pada ujung paku menghasilkan tekanan besar agar mudah menancap; luas besar pada ban mencegah traktor amblas.' },
+      { id:'q49', kat:'KSNR', kelas:'Kelas 5-6', topik:'Astronomi & Gerhana', type:'mcq',
+        q:'Gerhana Matahari total hanya dapat terjadi ketika Bulan berada pada fase...',
+        opts:['Bulan Purnama', 'Bulan Baru (Mati)', 'Bulan Sabit Akhir', 'Bulan Cembung'], ans:'Bulan Baru (Mati)',
+        exp:'Saat gerhana Matahari, posisi sejajar adalah Matahari – Bulan – Bumi, sehingga sisi gelap Bulan menghadap Bumi (fase Bulan Baru).' },
+      { id:'q50', kat:'OSN-M', kelas:'Kelas 5-6', topik:'Pecahan & Persentase', type:'mcq',
+        q:'Harga sebuah tas setelah mendapat diskon 20% adalah Rp160.000,00. Berapakah harga asli tas tersebut sebelum diskon?',
+        opts:['Rp180.000,00', 'Rp192.000,00', 'Rp200.000,00', 'Rp220.000,00'], ans:'Rp200.000,00',
+        exp:'Harga bayar = 100% - 20% = 80%. Harga asli = (100 / 80) × Rp160.000 = Rp200.000,00.' },
+      { id:'q51', kat:'OSN-S', kelas:'Kelas 5-6', topik:'Sistem Pencernaan', type:'mcq',
+        q:'Enzim amilase yang terdapat di dalam air liur (saliva) berfungsi mengubah zat tepung (amilum) menjadi...',
+        opts:['Asam amino', 'Asam lemak', 'Zat gula sederhana (maltosa)', 'Vitamin'], ans:'Zat gula sederhana (maltosa)',
+        exp:'Amilase (ptialin) memecah karbohidrat kompleks (amilum) menjadi gula sederhana (maltosa) sehingga nasi terasa manis jika dikunyah lama.' },
+      { id:'q52', kat:'KMNR', kelas:'Kelas 5-6', topik:'Kecepatan Susul-Menyusul', type:'mcq',
+        q:'Budi berangkat bersepeda pukul 07.00 dengan kecepatan 12 km/jam. Pukul 07.30, Kakak menyusul dari tempat yang sama dengan kecepatan 18 km/jam. Pukul berapa Kakak tepat menyusul Budi?',
+        opts:['08.00', '08.15', '08.30', '09.00'], ans:'08.30',
+        exp:'Selisih jarak awal Budi = 12 km/jam × 0,5 jam = 6 km. Selisih kecepatan = 18 - 12 = 6 km/jam. Waktu menyusul = 6 ÷ 6 = 1 jam setelah 07.30 = pukul 08.30.' },
+      { id:'q53', kat:'KSNR', kelas:'Kelas 5-6', topik:'Magnet & Elektromagnet', type:'mcq',
+        q:'Cara berikut yang dapat memperbesar kekuatan medan magnet pada elektromagnet buatan adalah...',
+        opts:[
+          'Mengurangi jumlah lilitan kawat',
+          'Mengganti inti besi dengan kayu',
+          'Menambah jumlah lilitan kawat dan tegangan baterai',
+          'Memotong kawat tembaga menjadi lebih pendek'
+        ], ans:'Menambah jumlah lilitan kawat dan tegangan baterai',
+        exp:'Kekuatan elektromagnet berbanding lurus dengan jumlah lilitan kumparan, kuat arus listrik, dan penggunaan inti besi lunak.' },
+      { id:'q54', kat:'OSN-M', kelas:'Kelas 5-6', topik:'Geometri Kubus & Volume', type:'mcq',
+        q:'Sebuah akuarium berbentuk balok berukuran panjang 60 cm, lebar 40 cm, dan tinggi 50 cm diisi air hingga 3/4 bagian. Berapa liter volume air di dalam akuarium tersebut?',
+        opts:['72 liter', '90 liter', '100 liter', '120 liter'], ans:'90 liter',
+        exp:'Volume penuh = 60 × 40 × 50 = 120.000 cm³ = 120 liter. Volume 3/4 bagian = 3/4 × 120 = 90 liter.' },
+      { id:'q55', kat:'OSN-S', kelas:'Kelas 5-6', topik:'Sistem Pernapasan', type:'mcq',
+        q:'Pertukaran gas oksigen (O₂) dan karbon dioksida (CO₂) di dalam paru-paru manusia terjadi pada bagian yang disebut...',
+        opts:['Trakea', 'Bronkus', 'Alveolus', 'Diafragma'], ans:'Alveolus',
+        exp:'Alveolus adalah gelembung-gelembung halus berdinding tipis yang dikelilingi kapiler darah sebagai tempat difusi O₂ dan CO₂.' },
+      { id:'q56', kat:'KMNR', kelas:'Kelas 3-4', topik:'Pola Bangun & Keliling', type:'mcq',
+        q:'Empat buah persegi identik masing-masing bersisi 3 cm disusun memanjang berderet menjadi satu persegi panjang. Berapa keliling persegi panjang yang terbentuk?',
+        opts:['24 cm', '30 cm', '36 cm', '48 cm'], ans:'30 cm',
+        exp:'Panjang = 4 × 3 = 12 cm, lebar = 3 cm. Keliling = 2 × (12 + 3) = 2 × 15 = 30 cm.' },
+      { id:'q57', kat:'KSNR', kelas:'Kelas 3-4', topik:'Siklus Air', type:'mcq',
+        q:'Proses perubahan uap air di atmosfer menjadi titik-titik air yang membentuk awan disebut...',
+        opts:['Evaporasi', 'Kondensasi', 'Presipitasi', 'Infiltrasi'], ans:'Kondensasi',
+        exp:'Kondensasi (pengembunan) terjadi saat uap air naik ke lapisan udara dingin dan mengembun menjadi titik-titik awan.' },
+      { id:'q58', kat:'OSN-M', kelas:'Kelas 5-6', topik:'Faktor & Bilangan Prima', type:'mcq',
+        q:'Banyaknya faktor positif dari bilangan 36 adalah...',
+        opts:['6', '8', '9', '12'], ans:'9',
+        exp:'36 = 2² × 3². Banyak faktor = (2 + 1) × (2 + 1) = 3 × 3 = 9 faktor (1, 2, 3, 4, 6, 9, 12, 18, 36).' },
+      { id:'q59', kat:'OSN-S', kelas:'Kelas 5-6', topik:'Simbiosis Ekosistem', type:'mcq',
+        q:'Hubungan antara ikan remora yang berenang di dekat ikan hiu untuk mendapatkan sisa makanan tanpa merugikan hiu disebut simbiosis...',
+        opts:['Mutualisme', 'Komensalisme', 'Parasitisme', 'Amensalisme'], ans:'Komensalisme',
+        exp:'Komensalisme adalah interaksi di mana satu pihak untung (ikan remora mendapat makanan & perlindungan) dan pihak lain tidak dirugikan maupun diuntungkan (hiu).' },
+      { id:'q60', kat:'KMNR', kelas:'Kelas 1-2', topik:'Penjumlahan Cerdas', type:'mcq',
+        q:'Hasil dari 19 + 28 + 11 + 12 adalah...',
+        opts:['60', '68', '70', '72'], ans:'70',
+        exp:'Pasangkan bilangan yang mudah dijumlahkan: (19 + 11) + (28 + 12) = 30 + 40 = 70.' }
+    ];
+
+    // --- CURRICULUM MODULES FOR MATERI & RUMUS ---
+    const MATERI_BANK = [
+      {
+        id: 'm_num1', kelas: 'Kelas 1-2', kat: 'OSN-M', sub: 'Bilangan & Pola',
+        title: 'Trik Penjumlahan Pasangan 10 & Pola Loncat 🔢',
+        summary: 'Menjumlahkan deret bilangan dengan cepat memakai pasangan sahabat 10 dan mengenali pola loncat.',
+        points: [
+          '[Sahabat 10] Pasangkan angka agar menjadi 10: (1+9), (2+8), (3+7), (4+6), (5+5).',
+          '[Pola Barisan] Cek selisih antar angka berdekatan. Jika selalu +2 atau +3, lanjutkan pola yang sama.',
+          '[Soal Antrean] Jumlah orang = Posisi dari depan + Posisi dari belakang - 1.'
+        ],
+        example: 'Contoh: Hitung 7 + 8 + 3 + 2!\nPasangkan: (7 + 3) + (8 + 2) = 10 + 10 = 20!',
+        quiz: { q: 'Hasil dari 6 + 9 + 4 + 1 adalah...', opts: ['18', '20', '21', '22'], ans: '20' },
+        cards: [
+          { front: 'Sahabat 10 🤝', back: '1+9, 2+8, 3+7, 4+6, 5+5 = 10' },
+          { front: 'Rumus Antrean 🧍', back: 'Total = Depan + Belakang - 1' }
+        ]
+      },
+      {
+        id: 'm_sci1', kelas: 'Kelas 1-2', kat: 'OSN-S', sub: 'Makhluk Hidup & Benda',
+        title: 'Bagian Tumbuhan & Perubahan Wujud Benda 🌱🧊',
+        summary: 'Mengenal fungsi akar, batang, daun serta perubahan wujud padat, cair, dan gas.',
+        points: [
+          '[Akar & Daun] Akar menyerap air & mineral; Daun tempat memasak makanan (fotosintesis).',
+          '[Mencair & Membeku] Padat → Cair = Mencair (es jadi air); Cair → Padat = Membeku.',
+          '[Sifat Bahan] Plastik & karet bersifat kedap air (cocok untuk jas hujan & sepatu bot).'
+        ],
+        example: 'Contoh: Mengapa panci memakai pegangan plastik/kayu?\nKarena plastik/kayu adalah isolator yang tidak mudah menghantarkan panas ke tangan.',
+        quiz: { q: 'Perubahan air menjadi uap saat dimasak disebut...', opts: ['Membeku', 'Menguap', 'Mencair', 'Mengembun'], ans: 'Menguap' },
+        cards: [
+          { front: 'Padat → Cair 🧊', back: 'Mencair (contoh: es krim meleleh)' },
+          { front: 'Fungsi Akar 🌱', back: 'Menyerap air & zat hara dari tanah' }
+        ]
+      },
+      {
+        id: 'm_num2', kelas: 'Kelas 3-4', kat: 'OSN-M', sub: 'Deret, KPK & Geometri',
+        title: 'Rumus Gauss, KPK Lampu & Keliling Bangun 📐',
+        summary: 'Menghitung jumlah deret 1 s.d. n, soal lampu berkedip bersamaan (KPK), dan keliling gabungan.',
+        points: [
+          '[Deret Gauss] 1 + 2 + ... + n = n × (n + 1) ÷ 2.',
+          '[Soal Lampu / Jadwal] Kata kunci "bersamaan lagi" selalu diselesaikan dengan KPK.',
+          '[Keliling Gabungan] Hitung hanya sisi-sisi bagian luar bangun yang terhubung!'
+        ],
+        example: 'Contoh: Jumlah 1 + 2 + ... + 10 = 10 × 11 ÷ 2 = 55.\nLampu A (4 dtk) & B (6 dtk) menyala bersama tiap KPK(4,6) = 12 detik.',
+        quiz: { q: 'Hasil dari 1 + 2 + 3 + ... + 10 adalah...', opts: ['45', '50', '55', '60'], ans: '55' },
+        cards: [
+          { front: 'Deret 1 + 2 + ... + n', back: 'n × (n + 1) ÷ 2' },
+          { front: 'Keliling Persegi Panjang', back: 'K = 2 × (p + l)' }
+        ]
+      },
+      {
+        id: 'm_kmnr2', kelas: 'Kelas 3-4', kat: 'KMNR', sub: 'Logika & Nalaria',
+        title: 'Trik Jabat Tangan, Timbangan & Kalender 🧠',
+        summary: 'Strategi pemecahan masalah KMNR: jabat tangan, kesetaraan benda, dan sisa pembagian hari.',
+        points: [
+          '[Jabat Tangan] n orang saling berjabat tangan 1 kali = n × (n - 1) ÷ 2.',
+          '[Kalender] 1 minggu = 7 hari. Bagi selisih tanggal dengan 7, lalu lihat sisa pembagiannya!',
+          '[Timbangan] Samakan satuan ke benda terkecil agar mudah dibandingkan.'
+        ],
+        example: 'Contoh: 6 anak saling berjabat tangan = 6 × 5 ÷ 2 = 15 kali jabat tangan.',
+        quiz: { q: 'Banyak jabat tangan di antara 5 anak adalah...', opts: ['8', '10', '15', '20'], ans: '10' },
+        cards: [
+          { front: 'Rumus Jabat Tangan 🤝', back: 'n × (n - 1) ÷ 2' },
+          { front: 'Trik Hari Kalender 📅', back: 'Selisih tanggal ÷ 7 → ambil sisanya!' }
+        ]
+      },
+      {
+        id: 'm_sci2', kelas: 'Kelas 3-4', kat: 'OSN-S', sub: 'Gaya, Cahaya & Ekosistem',
+        title: 'Sifat Cahaya, Gaya & Rantai Makanan 🔬🌿',
+        summary: 'Memahami pembiasan cahaya, gaya gesek/gravitasi, dan keseimbangan rantai makanan.',
+        points: [
+          '[Pembiasan Cahaya] Pensil terlihat bengkok di gelas berisi air karena cahaya melewati udara ke air.',
+          '[Konduktor vs Isolator] Logam (besi, tembaga, aluminium) adalah penghantar panas yang baik.',
+          '[Rantai Makanan] Produsen (tumbuhan) → Konsumen I (herbivora) → Konsumen II (karnivora).'
+        ],
+        example: 'Contoh: Jika populasi tikus turun, maka padi bertambah dan ular kekurangan makanan.',
+        quiz: { q: 'Pelangi terjadi karena cahaya matahari mengalami...', opts: ['Penguraian (dispersi) & pembiasan', 'Pembekuan', 'Pemuaian', 'Penguapan'], ans: 'Penguraian (dispersi) & pembiasan' },
+        cards: [
+          { front: 'Konduktor Panas 🔥', back: 'Benda penghantar panas baik (besi, tembaga, aluminium)' },
+          { front: 'Metamorfosis Sempurna 🦋', back: 'Telur → Larva (ulat) → Pupa (kepompong) → Imago' }
+        ]
+      },
+      {
+        id: 'm_num3', kelas: 'Kelas 5-6', kat: 'OSN-M', sub: 'Teori Bilangan & Geometri',
+        title: 'Angka Satuan Pangkat, Aljabar & Luas Arsir 🏆',
+        summary: 'Materi inti OSN Matematika SD tingkat lanjut: pola satuan pangkat, selisih-jumlah, dan luas arsir.',
+        points: [
+          '[Satuan Pangkat] Pola satuan pangkat 2, 3, 7, 8 berulang tiap 4 langkah. Bagi pangkat dengan 4!',
+          '[Jumlah & Selisih] Jika A + B = J dan A - B = S, maka A = (J + S) ÷ 2 dan B = (J - S) ÷ 2.',
+          '[Luas Persegi via Diagonal] L = (d₁ × d₂) ÷ 2 (sangat berguna jika persegi di dalam lingkaran!).'
+        ],
+        example: 'Contoh: Jumlah dua bilangan 30 dan selisihnya 8.\nBilangan besar = (30 + 8) ÷ 2 = 19. Bilangan kecil = (30 - 8) ÷ 2 = 11.',
+        quiz: { q: 'Angka satuan dari 2^10 (1024) mengikuti pola 2, 4, 8, 6. Angka satuan dari 2^25 adalah...', opts: ['2', '4', '6', '8'], ans: '2' },
+        cards: [
+          { front: 'Luas Persegi via Diagonal', back: 'L = (d₁ × d₂) ÷ 2' },
+          { front: 'Banyak Faktor Prima', back: 'Jika N = pᵃ × qᵇ, banyak faktor = (a+1)(b+1)' }
+        ]
+      },
+      {
+        id: 'm_sci3', kelas: 'Kelas 5-6', kat: 'KSNR', sub: 'Fisika & Biologi Terapan',
+        title: 'Tuas, Listrik Paralel, Termometer & Peredaran Darah ⚛️',
+        summary: 'Konsep pesawat sederhana, rangkaian listrik, konversi suhu C:R:F, dan sistem organ.',
+        points: [
+          '[Rumus Tuas] Beban × Lengan Beban = Kuasa × Lengan Kuasa (W × Lb = F × Lk).',
+          '[Skala Suhu] C : R : (F - 32) = 5 : 4 : 9.',
+          '[Listrik Paralel] Satu lampu mati, lampu lain tetap menyala karena punya cabang arus sendiri.'
+        ],
+        example: 'Contoh: 50°C dalam Reamur = 4/5 × 50 = 40°R.',
+        quiz: { q: 'Perbandingan skala termometer Celcius dan Reamur adalah...', opts: ['5 : 4', '4 : 5', '5 : 9', '9 : 5'], ans: '5 : 4' },
+        cards: [
+          { front: 'Rumus Pengungkit / Tuas ⚖️', back: 'W × Lb = F × Lk' },
+          { front: 'Peredaran Darah Kecil 🫀', back: 'Bilik Kanan → Paru-paru → Serambi Kiri' }
+        ]
+      }
+    ];
+
+    const EUREKA_FACTS = [
+      { kat: 'OSN-M', title: 'Trik Deret Gauss: 1 + 2 + ... + n', body: 'Jumlah 1 sampai n = n × (n + 1) ÷ 2. Contoh: 1 s.d. 20 = 20 × 21 ÷ 2 = 210!' },
+      { kat: 'KMNR', title: 'Prinsip Sarang Merpati (Pigeonhole)', body: 'Jika ada 3 warna kaus kaki di kotak gelap, ambil minimal 3 + 1 = 4 buah agar pasti dapat 1 pasang sewarna!' },
+      { kat: 'OSN-S', title: 'Kecepatan Cahaya vs Bunyi', body: 'Cahaya merambat 300.000 km/detik, jauh lebih cepat dari bunyi (340 m/detik). Itulah sebabnya kilat terlihat sebelum guntur terdengar!' },
+      { kat: 'KSNR', title: 'Mengapa Langit Berwarna Biru?', body: 'Atmosfer Bumi menghamburkan cahaya biru dari Matahari ke segala arah lebih kuat dibanding warna merah (Hamburan Rayleigh).' },
+      { kat: 'OSN-M', title: 'Ciri Bilangan Habis Dibagi 3 & 9', body: 'Jumlahkan semua digit angkanya! Jika jumlah digitnya habis dibagi 3 (atau 9), maka bilangan aslinya pasti habis dibagi 3 (atau 9).' },
+      { kat: 'OSN-S', title: 'Tuas & Keuntungan Mekanis', body: 'Semakin panjang lengan kuasa dibanding lengan beban, semakin ringan gaya yang dibutuhkan untuk mengangkat benda berat!' }
+    ];
+
+    const STARTER_CARDS = [
+      { kat: 'OSN-M', word: 'Deret Aritmetika 1 s.d. n', mean: 'Jumlah = n × (n + 1) ÷ 2' },
+      { kat: 'OSN-M', word: 'Luas Segitiga & Trapesium', mean: 'Segitiga = ½ × a × t | Trapesium = ½ × (a + b) × t' },
+      { kat: 'KMNR', word: 'Rumus Jabat Tangan (n orang)', mean: 'Banyak jabat tangan = n × (n - 1) ÷ 2' },
+      { kat: 'KMNR', word: 'Prinsip Sarang Merpati', mean: 'Jika ada k jenis benda, ambil (k + 1) untuk menjamin minimal 2 sama.' },
+      { kat: 'OSN-S', word: 'Rumus Tuas / Pengungkit', mean: 'W × Lb = F × Lk (Beban × Lengan Beban = Kuasa × Lengan Kuasa)' },
+      { kat: 'OSN-S', word: 'Konversi Suhu C : R : F', mean: 'C : R : (F - 32) = 5 : 4 : 9' },
+      { kat: 'KSNR', word: 'Tekanan Zat Padat', mean: 'P = F ÷ A (Gaya dibagi Luas Bidang Tekan)' },
+      { kat: 'KSNR', word: 'Fotosintesis Tumbuhan', mean: '6CO₂ + 6H₂O + Cahaya → Glukosa + 6O₂ (Oksigen)' }
+    ];
+
+    const STORE_KEY = 'project_einstein_sd_v1';
+    const AVATARS = ['🦉','🦊','🐼','🦁','🦖','🐱','🐸','🐧','🐨','🐯','🐰','🐙','🤖','🚀','🔬','⚛️'];
+
+    let db = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
+      dark: false, lowEnergy: false, sfx: true, xp: 0,
+      profile: { name: 'Einstein Junior', day: 1, kelas: 'Kelas 3-4', kategori: 'OSN-M', track: 'Dasar & Logika', avatar: '🦉' },
+      calByPlan: {},
+      vocab: STARTER_CARDS,
+      notes: [
+        { cat: 'Trik Cepat', title: 'Selamat Datang di Project Einstein!', body: '1. Pilih Kelas SD & Kategori Lomba (OSN-M, OSN-S, KMNR, KSNR) di bar atas.\n2. Gunakan Mode Exam untuk simulasi aturan lomba resmi (PG +4/-1/0, Isian +5/0).\n3. Gunakan Mode Drilling (maksimal 50 soal) untuk langsung melihat pembahasan tiap 1 soal!' }
+      ],
+      mocks: [],
+      examHistory: [],
+      lessonMastery: {}
+    };
+
+    if (!db.calByPlan) db.calByPlan = {};
+    if (!db.profile.kelas) db.profile.kelas = 'Kelas 3-4';
+    if (!db.profile.kategori) db.profile.kategori = 'OSN-M';
+    if (!db.profile.track) db.profile.track = 'Dasar & Logika';
+    if (typeof db.sfx === 'undefined') db.sfx = true;
+    if (!db.examHistory) db.examHistory = [];
+    if (!db.lessonMastery) db.lessonMastery = {};
+
+    function getPlanKey(kelas = db.profile.kelas, kat = db.profile.kategori) {
+      return `${kelas}__${kat}`;
+    }
+
+    function getFilteredMateri(kelas, kat) {
+      let pool = MATERI_BANK.filter(m => (kelas === 'ALL' || m.kelas === kelas) && (kat === 'ALL' || m.kat === kat));
+      if (!pool.length) pool = MATERI_BANK.filter(m => kat === 'ALL' || m.kat === kat);
+      if (!pool.length) pool = MATERI_BANK;
+      return pool;
+    }
+
+    function buildDayPlan(kelas, kat, day, track = 'Dasar & Logika') {
+      const pool = getFilteredMateri(kelas, kat);
+      const m1 = pool[(day - 1) % pool.length];
+      const m2 = pool[day % pool.length];
+      const tasks = [
+        { text: `[${kelas} · ${kat}] 📖 Pahami Konsep: ${m1.title}`, done: false, materiId: m1.id },
+        { text: `[${kelas} · ${kat}] ⚡ Drilling 10 Soal + Pembahasan Cepat`, done: false, materiId: m2.id, action: 'drill' },
+        { text: `[${kelas} · ${kat}] 🗂️ Review Kartu Rumus & Trik (${track})`, done: false, materiId: m1.id }
+      ];
+      if (track === 'Final Olimpiade') {
+        tasks.push({ text: `[${kat} Final] 🏆 Tantangan Soal HOTS & Penalaran`, done: false, materiId: m2.id, action: 'drill' });
+      }
+      return tasks;
+    }
+
+    function ensurePlanCal(kelas = db.profile.kelas, kat = db.profile.kategori) {
+      const key = getPlanKey(kelas, kat);
+      if (!db.calByPlan[key]) {
+        db.calByPlan[key] = {};
+        for (let d = 1; d <= 75; d++) db.calByPlan[key][d] = buildDayPlan(kelas, kat, d, db.profile.track);
+      }
+      for (let d = 1; d <= 75; d++) {
+        if (!Array.isArray(db.calByPlan[key][d]) || !db.calByPlan[key][d].length) {
+          db.calByPlan[key][d] = buildDayPlan(kelas, kat, d, db.profile.track);
+        }
+      }
+      return db.calByPlan[key];
+    }
+    ensurePlanCal();
+
+    let selDay = db.profile.day || 1, cIdx = 0, flipped = false, vocabReverse = false;
+    let tempAvatar = db.profile.avatar || '🦉';
+    let activeLesson = null, activeMissionRef = null;
+    let lessonCards = [], lqIdx = 0, lqFlipped = false;
+    let factIdx = 0;
+
+    // Exam & Santuy Session State
+    let sessionState = null; // { mode: 'exam'|'santuy', title, katKey, kelas, questions: [], answers: {}, flags: {}, curIdx: 0, secLeft: 0, paused: false, ruleSummary }
+    let exTimerInt = null;
+
+    // Drilling Session State
+    let drillState = null; // { kelas, kat, questions: [], curIdx: 0, selectedOpt: null, shortInput: '', submitted: false, correctCount: 0, wrongCount: 0, records: [] }
+    let lastResultRecords = [];
+    let lastWrongQuestions = [];
+
+    let pomoBaseSec = 900, pomoSec = 900, pomoRun = null;
+    let audioCtx = null, activeNodes = [], audioPlaying = false;
+
+    // --- SOUND EFFECTS ---
+    function getAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!db.sfx) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const playTone = (freq, start, dur, wave = 'sine', vol = 0.13) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(vol, now + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur);
+        };
+        if (type === 'pop') playTone(560, 0, 0.08, 'triangle', 0.12);
+        else if (type === 'flip') { playTone(440, 0, 0.06, 'sine', 0.1); playTone(660, 0.05, 0.08, 'sine', 0.1); }
+        else if (type === 'correct') { playTone(523.25, 0, 0.11, 'triangle', 0.15); playTone(659.25, 0.09, 0.11, 'triangle', 0.15); playTone(783.99, 0.18, 0.22, 'triangle', 0.16); }
+        else if (type === 'wrong') { playTone(240, 0, 0.14, 'sawtooth', 0.09); playTone(190, 0.13, 0.18, 'sawtooth', 0.09); }
+        else if (type === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => playTone(f, idx * 0.1, 0.28, 'triangle', 0.16));
+        }
+      } catch (e) {}
+    }
+
+    function toggleSfx() {
+      db.sfx = !db.sfx;
+      persist();
+      renderAll();
+      if (db.sfx) playSfx('correct');
+    }
+
+    // --- CONFETTI & XP ---
+    let confettiParticles = [], confettiAnimId = null;
+    function launchConfetti(count = 75) {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#0ea5e9','#f59e0b','#10b981','#6366f1','#f43f5e','#fbbf24'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 80,
+          w: 7 + Math.random() * 7,
+          h: 5 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 5,
+          vy: 3 + Math.random() * 4.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          color: colors[i % colors.length],
+          alpha: 1
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.07;
+        p.rot += p.vrot;
+        if (p.y > canvas.height * 0.78) p.alpha -= 0.03;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < canvas.height + 40);
+      if (confettiParticles.length) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiAnimId = null;
+      }
+    }
+
+    function spawnXpFloat(text) {
+      const el = document.createElement('div');
+      el.className = 'xp-floater text-xl px-3.5 py-1 rounded-full bg-amber-400 text-slate-900 shadow-lg border-2 border-white';
+      el.textContent = text;
+      el.style.left = (window.innerWidth / 2) + 'px';
+      el.style.top = (window.innerHeight * 0.42) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1200);
+    }
+
+    function addXp(amount, celebrate = false) {
+      db.xp = Math.max(0, db.xp + amount);
+      if (amount > 0) {
+        spawnXpFloat(`+${amount} XP ⭐`);
+        if (celebrate) { launchConfetti(); playSfx('win'); } else { playSfx('correct'); }
+      }
+    }
+
+    function getRank(xp) {
+      if (xp >= 1200) return '🏆 Einstein Junior';
+      if (xp >= 600) return '🥇 Peraih Emas OSN';
+      if (xp >= 300) return '🚀 Profesor Cilik';
+      if (xp >= 120) return '🔬 Peneliti Muda';
+      return '🌱 Ilmuwan Muda';
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+    function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
+    function escHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // --- SMART QUESTION SELECTOR (NO DUPLICATES, UP TO 50 QUESTIONS) ---
+    function shuffleArr(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function selectQuestions({ kelas, kat, count, pgCount = null, shortCount = null }) {
+      const exactMatch = QUESTION_BANK.filter(q =>
+        (kelas === 'ALL' || q.kelas === kelas) &&
+        (kat === 'ALL' || q.kat === kat)
+      );
+      const sameKat = QUESTION_BANK.filter(q =>
+        (kat === 'ALL' || q.kat === kat) && !exactMatch.includes(q)
+      );
+      const sameKelas = QUESTION_BANK.filter(q =>
+        (kelas === 'ALL' || q.kelas === kelas) && !exactMatch.includes(q) && !sameKat.includes(q)
+      );
+      const rest = QUESTION_BANK.filter(q =>
+        !exactMatch.includes(q) && !sameKat.includes(q) && !sameKelas.includes(q)
+      );
+
+      const orderedPool = [
+        ...shuffleArr(exactMatch),
+        ...shuffleArr(sameKat),
+        ...shuffleArr(sameKelas),
+        ...shuffleArr(rest)
+      ];
+
+      if (pgCount !== null && shortCount !== null) {
+        const pgPool = orderedPool.filter(q => q.type === 'mcq');
+        const shortPool = orderedPool.filter(q => q.type === 'short');
+        const chosenPg = pgPool.slice(0, pgCount);
+        const chosenShort = shortPool.slice(0, shortCount);
+        const combined = [...chosenPg, ...chosenShort];
+        if (combined.length < pgCount + shortCount) {
+          const usedIds = new Set(combined.map(x => x.id));
+          for (const item of orderedPool) {
+            if (!usedIds.has(item.id)) {
+              combined.push(item);
+              usedIds.add(item.id);
+              if (combined.length >= pgCount + shortCount) break;
+            }
+          }
+        }
+        return combined;
+      }
+
+      const safeCount = Math.min(50, Math.max(1, count));
+      return orderedPool.slice(0, safeCount);
+    }
+
+    // --- ACCOUNT QUICK SWITCHER ---
+    function quickSwitchAccount() {
+      playSfx('pop');
+      db.profile.kelas = document.getElementById('quickKelas').value;
+      db.profile.kategori = document.getElementById('quickKategori').value;
+      db.profile.track = document.getElementById('quickTrack').value;
+      ensurePlanCal(db.profile.kelas, db.profile.kategori);
+      const cal = db.calByPlan[getPlanKey()];
+      for (let d = 1; d <= 75; d++) {
+        if (!cal[d].some(t => t.done)) {
+          cal[d] = buildDayPlan(db.profile.kelas, db.profile.kategori, d, db.profile.track);
+        }
+      }
+      persist();
+      renderAll();
+      spinLuckyFact();
+      showToast(`Akun diatur: ${db.profile.kelas} · ${KATEGORI_META[db.profile.kategori].name}! 🦉`);
+    }
+
+    function spinLuckyFact() {
+      playSfx('flip');
+      const pool = EUREKA_FACTS.filter(f => db.profile.kategori === 'ALL' || f.kat === db.profile.kategori);
+      const list = pool.length ? pool : EUREKA_FACTS;
+      factIdx = (factIdx + 1) % list.length;
+      const f = list[factIdx];
+      const titleEl = document.getElementById('luckyFactTitle');
+      titleEl.textContent = `[${f.kat}] ${f.title}`;
+      document.getElementById('luckyFactBody').textContent = f.body;
+      titleEl.classList.remove('anim-pop');
+      void titleEl.offsetWidth;
+      titleEl.classList.add('anim-pop');
+    }
+
+    function claimEurekaXp() {
+      addXp(5, false);
+      persist();
+      renderAll();
+      spinLuckyFact();
+    }
+
+    // --- FOCUS AUDIO & POMODORO ---
+    function stopFocusAudio() {
+      activeNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch(e){} });
+      activeNodes = []; audioPlaying = false;
+      document.getElementById('soundToggleBtn').textContent = 'Putar';
+    }
+    function startFocusAudio() {
+      stopFocusAudio();
+      const mode = document.getElementById('soundSelect').value;
+      if (mode === 'none') return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const master = ctx.createGain(); master.gain.value = 0.14; master.connect(ctx.destination);
+      activeNodes.push(master);
+      if (mode === 'binaural') {
+        const oscL = ctx.createOscillator(), oscR = ctx.createOscillator();
+        oscL.frequency.value = 200; oscR.frequency.value = 210;
+        const panL = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        const panR = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        if (panL && panR) { panL.pan.value = -1; panR.pan.value = 1; oscL.connect(panL).connect(master); oscR.connect(panR).connect(master); }
+        else { oscL.connect(master); oscR.connect(master); }
+        oscL.start(); oscR.start(); activeNodes.push(oscL, oscR);
+      } else {
+        const bufSize = ctx.sampleRate * 2;
+        const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        const data = buf.getChannelData(0); let last = 0;
+        for (let i = 0; i < bufSize; i++) { const w = Math.random()*2-1; data[i] = (last + 0.03*w)/1.03; last = data[i]; data[i] *= 3.2; }
+        const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = mode === 'rain' ? 950 : 380;
+        if (mode === 'ocean') {
+          const lfo = ctx.createOscillator(), g = ctx.createGain();
+          lfo.frequency.value = 0.14; g.gain.value = 240; lfo.connect(g).connect(filter.frequency); lfo.start(); activeNodes.push(lfo);
+        }
+        src.connect(filter).connect(master); src.start(); activeNodes.push(src);
+      }
+      audioPlaying = true;
+      document.getElementById('soundToggleBtn').textContent = 'Matikan';
+    }
+    function changeSound() { if (audioPlaying || pomoRun) startFocusAudio(); }
+    function toggleAudioManual() {
+      if (audioPlaying) stopFocusAudio();
+      else { if (document.getElementById('soundSelect').value === 'none') document.getElementById('soundSelect').value = 'rain'; startFocusAudio(); }
+    }
+
+    function fmtTime(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+    function fmtHMS(s) {
+      const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+      return [h,m,sec].map(v => String(v).padStart(2,'0')).join(':');
+    }
+    function changePomoDuration() {
+      pomoBaseSec = parseInt(document.getElementById('pomoDurSelect').value) || 900;
+      restartPomodoro();
+    }
+    function togglePomodoro() {
+      playSfx('pop');
+      const btn = document.getElementById('pomoMainBtn');
+      if (pomoRun) {
+        clearInterval(pomoRun); pomoRun = null;
+        btn.textContent = '▶ Lanjut';
+        btn.className = 'btn-pop px-3.5 py-1.5 rounded-2xl bg-amber-400 text-slate-900 font-extrabold border-b-4 border-amber-600';
+        stopFocusAudio();
+        return;
+      }
+      if (document.getElementById('soundSelect').value !== 'none') startFocusAudio();
+      btn.textContent = '⏸ Pause';
+      btn.className = 'btn-pop px-3.5 py-1.5 rounded-2xl bg-rose-500 text-white font-extrabold border-b-4 border-rose-700';
+      pomoRun = setInterval(() => {
+        pomoSec--; document.getElementById('pomoClock').textContent = fmtTime(pomoSec);
+        if (pomoSec <= 0) {
+          restartPomodoro();
+          addXp(30, true);
+          persist(); renderAll();
+          showToast('🎉 Waktu fokus selesai! +30 XP!');
+        }
+      }, 1000);
+    }
+    function restartPomodoro() {
+      clearInterval(pomoRun); pomoRun = null; pomoSec = pomoBaseSec;
+      document.getElementById('pomoClock').textContent = fmtTime(pomoSec);
+      const btn = document.getElementById('pomoMainBtn');
+      btn.textContent = '▶ Mulai Fokus';
+      btn.className = 'btn-pop px-3.5 py-1.5 rounded-2xl bg-emerald-500 text-white font-extrabold border-b-4 border-emerald-700';
+      stopFocusAudio();
+    }
+
+    // --- EXAM LOBBY SUB-TABS ---
+    function setExamSubTab(tab) {
+      playSfx('pop');
+      ['exam', 'santuy', 'drilling'].forEach(t => {
+        document.getElementById('subpanel-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('subtab-' + t);
+        if (t === tab) {
+          const activeBg = t === 'exam' ? 'bg-rose-500 text-white' : (t === 'santuy' ? 'bg-amber-400 text-slate-900' : 'bg-emerald-500 text-white');
+          btn.className = `btn-pop py-3 px-3 rounded-2xl text-xs sm:text-sm font-display font-bold shadow ${activeBg}`;
+        } else {
+          btn.className = 'btn-pop py-3 px-3 rounded-2xl text-xs sm:text-sm font-display font-bold text-slate-600 dark:text-slate-300 hover:bg-sky-50 dark:hover:bg-slate-800';
+        }
+      });
+    }
+
+    function syncDrillSlider(val) {
+      const clamped = Math.min(50, Math.max(1, parseInt(val) || 1));
+      document.getElementById('drillRange').value = clamped;
+      document.getElementById('drillCountDisplay').textContent = `${clamped} Soal`;
+    }
+
+    function renderOfficialFormatsGrid() {
+      const kelas = db.profile.kelas;
+      document.getElementById('examLobbyKelasTag').textContent = kelas;
+      const officialKeys = ['OSN-M', 'OSN-S', 'KMNR', 'KSNR'];
+      document.getElementById('officialFormatsGrid').innerHTML = officialKeys.map(k => {
+        const m = KATEGORI_META[k];
+        const isCurrent = db.profile.kategori === k;
+        return `
+          <div class="p-4 rounded-3xl bg-gradient-to-br from-white to-sky-50/80 dark:from-slate-800 dark:to-slate-800/70 border-2 ${isCurrent ? 'border-amber-400 ring-2 ring-amber-300/40' : 'border-sky-200 dark:border-slate-700'} flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap justify-between items-center gap-1.5">
+                <span class="font-display font-bold text-base text-sky-700 dark:text-sky-300">${m.name}</span>
+                ${isCurrent ? '<span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900">⭐ Akun Aktif</span>' : ''}
+              </div>
+              <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">${m.desc}</p>
+              <div class="grid grid-cols-3 gap-1.5 mt-3 text-[11px] font-extrabold text-center">
+                <div class="p-2 rounded-xl bg-sky-100/80 dark:bg-slate-900 text-sky-800 dark:text-sky-300">${m.totalQuestions} Soal<br/><span class="font-semibold text-[10px]">${m.shortCount > 0 ? `${m.pgCount} PG + ${m.shortCount} Isian` : `${m.pgCount} PG`}</span></div>
+                <div class="p-2 rounded-xl bg-amber-100/80 dark:bg-slate-900 text-amber-800 dark:text-amber-300">${m.durationMin} Menit<br/><span class="font-semibold text-[10px]">Timer Resmi</span></div>
+                <div class="p-2 rounded-xl bg-emerald-100/80 dark:bg-slate-900 text-emerald-800 dark:text-emerald-300">PG +4/-1/0<br/><span class="font-semibold text-[10px]">${m.shortCount > 0 ? 'Isian +5/0' : 'Kosong 0'}</span></div>
+              </div>
+            </div>
+            <button onclick="startOfficialExam('${k}')" class="w-full btn-pop py-2.5 px-4 rounded-2xl bg-rose-500 text-white text-xs font-extrabold border-b-4 border-rose-700 shadow">
+              🔒 Mulai Simulasi ${m.short} (${kelas}) →
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- MODE 1: OFFICIAL EXAM SESSION ---
+    function startOfficialExam(katKey) {
+      playSfx('pop');
+      const meta = KATEGORI_META[katKey];
+      const kelas = db.profile.kelas;
+      const questions = selectQuestions({
+        kelas,
+        kat: katKey,
+        count: meta.totalQuestions,
+        pgCount: meta.pgCount,
+        shortCount: meta.shortCount
+      });
+
+      sessionState = {
+        mode: 'exam',
+        title: `${meta.name} (${kelas})`,
+        katKey,
+        kelas,
+        questions,
+        answers: {},
+        flags: {},
+        curIdx: 0,
+        secLeft: meta.durationMin * 60,
+        paused: false,
+        ruleSummary: meta.ruleSummary
+      };
+      launchSessionRunner();
+    }
+
+    // --- MODE 2: SANTUY SESSION (PAUSABLE) ---
+    function startSantuySession() {
+      playSfx('pop');
+      const kelas = document.getElementById('santuyKelas').value;
+      const katKey = document.getElementById('santuyKat').value;
+      const count = parseInt(document.getElementById('santuyCount').value) || 20;
+      const questions = selectQuestions({ kelas, kat: katKey, count });
+
+      sessionState = {
+        mode: 'santuy',
+        title: `Mode Santuy · ${KATEGORI_META[katKey].short} (${kelas})`,
+        katKey,
+        kelas,
+        questions,
+        answers: {},
+        flags: {},
+        curIdx: 0,
+        secLeft: count * 120,
+        paused: false,
+        ruleSummary: `${questions.length} Soal · Mode Santai (Bisa Pause) · Pembahasan setelah selesai`
+      };
+      launchSessionRunner();
+    }
+
+    function launchSessionRunner() {
+      document.getElementById('examLobby').classList.add('hidden');
+      document.getElementById('drillingRunner').classList.add('hidden');
+      document.getElementById('examResultBox').classList.add('hidden');
+      document.getElementById('examRunner').classList.remove('hidden');
+      document.getElementById('exPausedBanner').classList.add('hidden');
+      document.getElementById('exActiveWorkspace').classList.remove('hidden');
+
+      document.getElementById('exRunTitle').textContent = sessionState.title;
+      const metaEl = document.getElementById('exRunMeta');
+      const pauseBtn = document.getElementById('exPauseBtn');
+      if (sessionState.mode === 'exam') {
+        metaEl.textContent = `🔒 ${sessionState.ruleSummary}`;
+        metaEl.className = 'text-xs font-extrabold text-rose-500';
+        pauseBtn.classList.add('hidden');
+      } else {
+        metaEl.textContent = `☕ ${sessionState.ruleSummary}`;
+        metaEl.className = 'text-xs font-extrabold text-amber-600 dark:text-amber-400';
+        pauseBtn.classList.remove('hidden');
+        pauseBtn.textContent = '⏸ Pause';
+      }
+
+      document.getElementById('exTimer').textContent = fmtHMS(sessionState.secLeft);
+      clearInterval(exTimerInt);
+      exTimerInt = setInterval(() => {
+        if (!sessionState || sessionState.paused) return;
+        sessionState.secLeft--;
+        document.getElementById('exTimer').textContent = fmtHMS(Math.max(0, sessionState.secLeft));
+        if (sessionState.secLeft <= 0) {
+          clearInterval(exTimerInt);
+          finishExamSession();
+        }
+      }, 1000);
+
+      renderSessionQuestion();
+    }
+
+    function toggleExamPause() {
+      if (!sessionState || sessionState.mode === 'exam') return;
+      playSfx('pop');
+      sessionState.paused = !sessionState.paused;
+      document.getElementById('exPauseBtn').textContent = sessionState.paused ? '▶ Lanjut' : '⏸ Pause';
+      document.getElementById('exPausedBanner').classList.toggle('hidden', !sessionState.paused);
+      document.getElementById('exActiveWorkspace').classList.toggle('hidden', sessionState.paused);
+    }
+
+    function setSessionAnswer(qIdx, val) {
+      playSfx('pop');
+      if (val === '') delete sessionState.answers[qIdx];
+      else sessionState.answers[qIdx] = val;
+      renderSessionQuestion();
+    }
+
+    function toggleSessionFlag(qIdx) {
+      playSfx('pop');
+      sessionState.flags[qIdx] = !sessionState.flags[qIdx];
+      renderSessionQuestion();
+    }
+
+    function renderSessionQuestion() {
+      const qs = sessionState.questions;
+      const idx = sessionState.curIdx;
+      const item = qs[idx];
+      const saved = sessionState.answers[idx] || '';
+      const flagged = !!sessionState.flags[idx];
+      const answeredCount = Object.keys(sessionState.answers).filter(k => String(sessionState.answers[k]).trim() !== '').length;
+
+      document.getElementById('exProgressPill').textContent = `Terjawab: ${answeredCount}/${qs.length}`;
+
+      // Render Question Card
+      const card = document.getElementById('exSingleQuestionCard');
+      card.innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-sky-100 dark:border-slate-700 pb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-display font-bold text-base px-3 py-1 rounded-2xl bg-sky-500 text-white">Soal ${idx + 1} / ${qs.length}</span>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">${item.kat} · ${item.topik}</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">${item.type === 'short' ? 'Isian Singkat (+5 / 0)' : 'Pilihan Ganda (+4 / -1 / 0)'}</span>
+          </div>
+          <button onclick="toggleSessionFlag(${idx})" class="btn-pop px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 ${flagged ? 'bg-amber-400 text-slate-900 border-amber-600' : 'bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">
+            ${flagged ? '🚩 Ditandai Ragu' : '🏳️ Tandai Ragu'}
+          </button>
+        </div>
+
+        <div class="text-base md:text-lg font-bold leading-relaxed text-slate-800 dark:text-white">${escHtml(item.q)}</div>
+
+        ${item.type === 'short' ? `
+          <div class="space-y-2 pt-1">
+            <label class="text-xs font-extrabold text-indigo-600 dark:text-indigo-300 block">Ketik Jawaban Singkatmu (angka atau kata kunci):</label>
+            <input type="text" value="${escHtml(saved)}" oninput="setSessionAnswerSilent(${idx}, this.value)" placeholder="Tulis jawaban singkat di sini..." class="w-full sm:w-80 p-3.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-300 dark:border-indigo-600 font-display text-lg font-bold focus:outline-none" />
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 gap-2.5 pt-1">
+            ${item.opts.map((opt, oIdx) => {
+              const letter = ['A','B','C','D'][oIdx];
+              const isSelected = saved === opt;
+              return `
+                <button onclick="setSessionAnswer(${idx}, ${JSON.stringify(opt).replace(/"/g, '&quot;')})" class="btn-pop p-3.5 rounded-2xl text-left text-sm font-bold border-2 flex items-center gap-3 transition ${isSelected ? 'bg-emerald-500 text-white border-emerald-700 shadow-md' : 'bg-sky-50/70 dark:bg-slate-800/80 border-sky-100 dark:border-slate-700 hover:border-sky-400'}">
+                  <span class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold shrink-0 ${isSelected ? 'bg-white text-emerald-600' : 'bg-sky-200/70 dark:bg-slate-700 text-sky-800 dark:text-sky-200'}">${letter}</span>
+                  <span>${escHtml(opt)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `}
+
+        <div class="flex flex-wrap justify-between items-center gap-2 pt-4 border-t-2 border-dashed border-sky-100 dark:border-slate-700">
+          <div class="flex gap-2">
+            <button onclick="sessionState.curIdx=Math.max(0, ${idx}-1); renderSessionQuestion()" ${idx===0 ? 'disabled' : ''} class="btn-pop px-4 py-2 rounded-2xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold disabled:opacity-40">← Sebelumnya</button>
+            ${saved ? `<button onclick="setSessionAnswer(${idx}, '')" class="btn-pop px-3.5 py-2 rounded-2xl bg-rose-100 dark:bg-slate-800 text-rose-600 text-xs font-extrabold">Kosongkan (0 Poin)</button>` : ''}
+          </div>
+          ${idx < qs.length - 1
+            ? `<button onclick="sessionState.curIdx=${idx}+1; renderSessionQuestion()" class="btn-pop px-5 py-2.5 rounded-2xl bg-sky-500 text-white text-xs font-extrabold border-b-4 border-sky-700">Soal Berikutnya →</button>`
+            : `<button onclick="openSubmitConfirm()" class="btn-pop px-5 py-2.5 rounded-2xl bg-emerald-500 text-white text-xs font-extrabold border-b-4 border-emerald-700">✓ Selesai & Kumpulkan</button>`
+          }
+        </div>
+      `;
+
+      // Render Navigator Grid
+      document.getElementById('exNavGrid').innerHTML = qs.map((_, qIdx) => {
+        const hasAns = String(sessionState.answers[qIdx] || '').trim() !== '';
+        const isFlag = !!sessionState.flags[qIdx];
+        const isCur = qIdx === idx;
+        let cls = 'bg-sky-50 dark:bg-slate-800 border-sky-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+        if (isFlag) cls = 'bg-amber-400 border-amber-500 text-slate-900';
+        else if (hasAns) cls = 'bg-emerald-500 border-emerald-600 text-white';
+        return `<button onclick="playSfx('pop'); sessionState.curIdx=${qIdx}; renderSessionQuestion()" class="h-9 rounded-xl border-2 text-xs font-extrabold ${cls} ${isCur ? 'ring-2 ring-indigo-500 scale-105' : ''}">${qIdx + 1}</button>`;
+      }).join('');
+    }
+
+    function setSessionAnswerSilent(qIdx, val) {
+      if (val.trim() === '') delete sessionState.answers[qIdx];
+      else sessionState.answers[qIdx] = val;
+      const answeredCount = Object.keys(sessionState.answers).filter(k => String(sessionState.answers[k]).trim() !== '').length;
+      document.getElementById('exProgressPill').textContent = `Terjawab: ${answeredCount}/${sessionState.questions.length}`;
+    }
+
+    function openSubmitConfirm() {
+      playSfx('pop');
+      const total = sessionState.questions.length;
+      const answered = Object.keys(sessionState.answers).filter(k => String(sessionState.answers[k]).trim() !== '').length;
+      const empty = total - answered;
+      document.getElementById('submitConfirmText').textContent = `Kamu telah menjawab ${answered} dari ${total} soal (${empty} soal kosong bernilai 0 poin). Yakin ingin mengakhiri sekarang?`;
+      document.getElementById('submitConfirmModal').classList.remove('hidden');
+    }
+
+    function normalizeShortAns(s) {
+      return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function finishExamSession() {
+      clearInterval(exTimerInt);
+      const { mode, title, katKey, questions, answers } = sessionState;
+      const meta = KATEGORI_META[katKey] || KATEGORI_META['OSN-M'];
+      const rules = meta.scoring;
+
+      let pgCorrect = 0, pgWrong = 0, shortCorrect = 0, shortWrong = 0, emptyCount = 0;
+      let totalPoints = 0, maxPoints = 0;
+      const records = [];
+      const wrongQs = [];
+
+      questions.forEach((item, idx) => {
+        const userAns = String(answers[idx] || '').trim();
+        const isShort = item.type === 'short';
+        maxPoints += isShort ? (rules.shortCorrect || 5) : rules.pgCorrect;
+
+        let status = 'empty';
+        let delta = 0;
+        if (!userAns) {
+          emptyCount++;
+          status = 'empty';
+          delta = 0;
+          wrongQs.push(item);
+        } else {
+          const isOk = isShort
+            ? normalizeShortAns(userAns) === normalizeShortAns(item.ans)
+            : userAns === item.ans;
+          if (isOk) {
+            status = 'correct';
+            if (isShort) { shortCorrect++; delta = rules.shortCorrect || 5; }
+            else { pgCorrect++; delta = rules.pgCorrect; }
+          } else {
+            status = 'wrong';
+            wrongQs.push(item);
+            if (isShort) { shortWrong++; delta = rules.shortWrong || 0; }
+            else { pgWrong++; delta = rules.pgWrong; }
+          }
+        }
+        totalPoints += delta;
+        records.push({ num: idx + 1, item, userAns, status, delta });
+      });
+
+      const pct = maxPoints > 0 ? Math.max(0, Math.round((totalPoints / maxPoints) * 100)) : 0;
+      const medal = getOlympiadMedal(pct);
+      const xpEarned = Math.max(25, (pgCorrect + shortCorrect) * 8);
+
+      db.examHistory.unshift({
+        date: new Date().toLocaleDateString('id-ID'),
+        name: title,
+        mode: mode === 'exam' ? 'Mode Exam Resmi' : 'Mode Santuy',
+        result: `Skor ${totalPoints}/${maxPoints} (${pct}%) · ${medal.short}`
+      });
+
+      addXp(xpEarned, pct >= 60);
+      persist();
+      renderAll();
+
+      showFinalResultScreen({
+        title,
+        badgeText: mode === 'exam' ? '🔒 HASIL SIMULASI RESMI LOMBA' : '☕ HASIL MODE SANTUY',
+        ruleInfo: `Skor Lomba: ${totalPoints} Poin (PG Benar ${pgCorrect}×+4, PG Salah ${pgWrong}×-1, Kosong ${emptyCount}×0${shortCorrect + shortWrong > 0 ? `, Isian Benar ${shortCorrect}×+5` : ''})`,
+        totalPoints,
+        maxPoints,
+        pct,
+        medal,
+        correctTotal: pgCorrect + shortCorrect,
+        wrongTotal: pgWrong + shortWrong,
+        emptyCount,
+        xpEarned,
+        records,
+        wrongQs
+      });
+    }
+
+    function exitExam() {
+      if (confirm('Keluar dari ujian sekarang? Progres ujian ini tidak akan disimpan.')) {
+        clearInterval(exTimerInt);
+        sessionState = null;
+        document.getElementById('examRunner').classList.add('hidden');
+        document.getElementById('examLobby').classList.remove('hidden');
+      }
+    }
+
+    // --- MODE 3: DRILLING SESSION (MAX 50 SOAL + INSTANT EXPLANATION PER QUESTION) ---
+    function startDrillingSession(customQuestions = null, customLabel = null) {
+      playSfx('pop');
+      const kelas = document.getElementById('drillKelas').value;
+      const kat = document.getElementById('drillKat').value;
+      const count = Math.min(50, Math.max(1, parseInt(document.getElementById('drillRange').value) || 15));
+      const questions = customQuestions || selectQuestions({ kelas, kat, count });
+
+      drillState = {
+        kelas,
+        kat,
+        label: customLabel || `Drilling ${KATEGORI_META[kat].short} (${kelas})`,
+        questions,
+        curIdx: 0,
+        selectedOpt: null,
+        shortInput: '',
+        submitted: false,
+        correctCount: 0,
+        wrongCount: 0,
+        records: []
+      };
+
+      document.getElementById('examLobby').classList.add('hidden');
+      document.getElementById('examRunner').classList.add('hidden');
+      document.getElementById('examResultBox').classList.add('hidden');
+      document.getElementById('drillingRunner').classList.remove('hidden');
+
+      renderDrillingCard();
+    }
+
+    function selectDrillOption(opt) {
+      if (drillState.submitted) return;
+      playSfx('pop');
+      drillState.selectedOpt = opt;
+      renderDrillingCard();
+    }
+
+    function submitDrillingAnswer() {
+      if (!drillState || drillState.submitted) return;
+      const item = drillState.questions[drillState.curIdx];
+      const userAns = item.type === 'short'
+        ? (document.getElementById('drillShortInput')?.value || '').trim()
+        : (drillState.selectedOpt || '').trim();
+
+      if (!userAns) {
+        playSfx('wrong');
+        showToast('Pilih atau ketik jawabanmu dulu sebelum Submit ya!');
+        return;
+      }
+
+      drillState.submitted = true;
+      const isOk = item.type === 'short'
+        ? normalizeShortAns(userAns) === normalizeShortAns(item.ans)
+        : userAns === item.ans;
+
+      if (isOk) {
+        drillState.correctCount++;
+        addXp(10, false);
+        persist();
+        document.getElementById('xpBadge').textContent = '⭐ ' + db.xp + ' XP';
+      } else {
+        drillState.wrongCount++;
+        playSfx('wrong');
+      }
+
+      drillState.records.push({
+        num: drillState.curIdx + 1,
+        item,
+        userAns,
+        status: isOk ? 'correct' : 'wrong',
+        delta: isOk ? 4 : -1
+      });
+
+      renderDrillingCard();
+    }
+
+    function nextDrillingQuestion() {
+      playSfx('pop');
+      if (drillState.curIdx < drillState.questions.length - 1) {
+        drillState.curIdx++;
+        drillState.selectedOpt = null;
+        drillState.shortInput = '';
+        drillState.submitted = false;
+        renderDrillingCard();
+      } else {
+        finishDrillingSession();
+      }
+    }
+
+    function renderDrillingCard() {
+      const { questions, curIdx, selectedOpt, submitted, correctCount, wrongCount } = drillState;
+      const item = questions[curIdx];
+      const pctDone = Math.round(((curIdx + (submitted ? 1 : 0)) / questions.length) * 100);
+
+      document.getElementById('drillRunTitle').textContent = `${drillState.label} — Soal ${curIdx + 1} dari ${questions.length}`;
+      document.getElementById('drillScorePill').textContent = `Benar: ${correctCount} · Salah: ${wrongCount}`;
+      document.getElementById('drillProgBar').style.width = `${pctDone}%`;
+
+      const lastRec = submitted ? drillState.records[drillState.records.length - 1] : null;
+      const isLastOk = lastRec && lastRec.status === 'correct';
+
+      document.getElementById('drillCardBox').innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-2 border-b-2 border-dashed border-sky-100 dark:border-slate-700 pb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-display font-bold text-sm px-3 py-1 rounded-2xl bg-emerald-500 text-white">Soal #${curIdx + 1}</span>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">${item.kat} · ${item.kelas}</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 dark:bg-slate-800 text-sky-700 dark:text-sky-300">${item.topik}</span>
+          </div>
+          <span class="text-xs font-bold text-slate-400">${item.type === 'short' ? 'Isian Singkat' : 'Pilihan Ganda'}</span>
+        </div>
+
+        <div class="text-base md:text-lg font-bold leading-relaxed text-slate-800 dark:text-white">${escHtml(item.q)}</div>
+
+        ${item.type === 'short' ? `
+          <div class="space-y-2">
+            <input id="drillShortInput" type="text" ${submitted ? 'disabled' : ''} value="${escHtml(submitted && lastRec ? lastRec.userAns : drillState.shortInput)}" oninput="drillState.shortInput=this.value" placeholder="Ketik jawaban singkatmu di sini..." class="w-full sm:w-80 p-3.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border-2 border-sky-300 dark:border-indigo-600 font-display text-lg font-bold" />
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 gap-2.5">
+            ${item.opts.map((opt, oIdx) => {
+              const letter = ['A','B','C','D'][oIdx];
+              let cls = 'bg-sky-50/70 dark:bg-slate-800/80 border-sky-100 dark:border-slate-700 hover:border-sky-400';
+              if (!submitted && selectedOpt === opt) {
+                cls = 'bg-amber-400 text-slate-900 border-amber-600 shadow';
+              } else if (submitted) {
+                if (opt === item.ans) cls = 'bg-emerald-500 text-white border-emerald-700 shadow-md';
+                else if (lastRec && opt === lastRec.userAns) cls = 'bg-rose-500 text-white border-rose-700';
+                else cls = 'opacity-60 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700';
+              }
+              return `
+                <button ${submitted ? 'disabled' : ''} onclick="selectDrillOption(${JSON.stringify(opt).replace(/"/g, '&quot;')})" class="btn-pop p-3.5 rounded-2xl text-left text-sm font-bold border-2 flex items-center gap-3 transition ${cls}">
+                  <span class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold shrink-0 bg-white/80 dark:bg-slate-900 text-slate-800 dark:text-white">${letter}</span>
+                  <span>${escHtml(opt)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `}
+
+        ${!submitted ? `
+          <div class="pt-2">
+            <button onclick="submitDrillingAnswer()" class="btn-pop px-6 py-3 rounded-2xl bg-emerald-500 text-white font-display font-bold text-sm border-b-4 border-emerald-700 shadow">✓ Submit Jawaban & Lihat Pembahasan</button>
+          </div>
+        ` : `
+          <!-- INSTANT EXPLANATION BOX RIGHT AFTER SUBMITTING 1 QUESTION -->
+          <div class="p-4 rounded-3xl border-2 ${isLastOk ? 'bg-emerald-50/90 dark:bg-emerald-950/30 border-emerald-400' : 'bg-rose-50/90 dark:bg-rose-950/30 border-rose-400'} space-y-2.5 anim-pop">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div class="font-display font-bold text-base ${isLastOk ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-600 dark:text-rose-300'}">
+                ${isLastOk ? '🎉 BENAR SEKALI! (+10 XP)' : `😅 KURANG TEPAT! Kunci Jawaban: ${escHtml(item.ans)}`}
+              </div>
+              <button onclick="saveSingleQuestionToNote(${curIdx}, true)" class="btn-pop px-3 py-1 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-xs font-extrabold">📝 Simpan ke Catatan</button>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-sky-200 dark:border-slate-700 text-xs leading-relaxed">
+              <div class="font-extrabold text-indigo-600 dark:text-sky-300 mb-1">🦉 Pembahasan & Trik Cepat Prof. Einstein:</div>
+              <p class="text-slate-700 dark:text-slate-200 font-semibold">${escHtml(item.exp)}</p>
+            </div>
+            <div class="flex justify-end pt-1">
+              <button onclick="nextDrillingQuestion()" class="btn-pop px-6 py-3 rounded-2xl bg-sky-500 text-white font-display font-bold text-sm border-b-4 border-sky-700 shadow">
+                ${curIdx < questions.length - 1 ? 'Soal Berikutnya →' : '🏁 Selesai & Lihat Rekap'}
+              </button>
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    function finishDrillingEarly() {
+      if (!drillState.records.length) { exitDrilling(); return; }
+      finishDrillingSession();
+    }
+
+    function finishDrillingSession() {
+      const { label, records, correctCount, wrongCount } = drillState;
+      const totalAnswered = records.length;
+      const pct = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+      const medal = getOlympiadMedal(pct);
+      const wrongQs = records.filter(r => r.status !== 'correct').map(r => r.item);
+
+      db.examHistory.unshift({
+        date: new Date().toLocaleDateString('id-ID'),
+        name: label,
+        mode: `Drilling (${totalAnswered} Soal)`,
+        result: `Benar ${correctCount}/${totalAnswered} (${pct}%) · ${medal.short}`
+      });
+
+      if (pct >= 70) launchConfetti();
+      persist();
+      renderAll();
+
+      showFinalResultScreen({
+        title: `${label} (${totalAnswered} Soal)`,
+        badgeText: '⚡ REKAP HASIL DRILLING',
+        ruleInfo: `Kamu menyelesaikan ${totalAnswered} soal drilling dengan akurasi ${pct}%`,
+        totalPoints: correctCount * 4,
+        maxPoints: totalAnswered * 4,
+        pct,
+        medal,
+        correctTotal: correctCount,
+        wrongTotal: wrongCount,
+        emptyCount: 0,
+        xpEarned: correctCount * 10,
+        records,
+        wrongQs
+      });
+    }
+
+    function exitDrilling() {
+      drillState = null;
+      document.getElementById('drillingRunner').classList.add('hidden');
+      document.getElementById('examLobby').classList.remove('hidden');
+    }
+
+    // --- RESULT & REVIEW SCREEN ---
+    function getOlympiadMedal(pct) {
+      if (pct >= 85) return { label: '🥇 Medali Emas Olimpiade!', short: '🥇 Emas', cls: 'text-amber-500' };
+      if (pct >= 70) return { label: '🥈 Medali Perak Olimpiade!', short: '🥈 Perak', cls: 'text-sky-500' };
+      if (pct >= 55) return { label: '🥉 Medali Perunggu!', short: '🥉 Perunggu', cls: 'text-orange-500' };
+      return { label: '⭐ Finalis Semangat!', short: '⭐ Finalis', cls: 'text-indigo-500' };
+    }
+
+    function showFinalResultScreen(data) {
+      lastResultRecords = data.records;
+      lastWrongQuestions = data.wrongQs;
+
+      document.getElementById('examLobby').classList.add('hidden');
+      document.getElementById('examRunner').classList.add('hidden');
+      document.getElementById('drillingRunner').classList.add('hidden');
+      document.getElementById('examResultBox').classList.remove('hidden');
+
+      document.getElementById('exResBadge').textContent = data.badgeText;
+      document.getElementById('exResTitle').textContent = `${data.title} — ${data.pct}%`;
+      document.getElementById('exResRuleInfo').textContent = data.ruleInfo;
+
+      const retryBtn = document.getElementById('retryWrongBtn');
+      if (lastWrongQuestions.length > 0) {
+        retryBtn.classList.remove('hidden');
+        retryBtn.textContent = `🔁 Ulangi ${lastWrongQuestions.length} Soal Salah (Drilling)`;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      document.getElementById('exResSummary').innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-slate-800 border border-amber-200 dark:border-slate-700"><div class="text-[11px] font-bold text-slate-500">Predikat Medali</div><div class="font-display font-bold text-sm mt-0.5 ${data.medal.cls}">${data.medal.label}</div></div>
+        <div class="p-3.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700"><div class="text-[11px] font-bold text-slate-500">Total Skor Lomba</div><div class="font-display font-bold text-lg text-sky-600 dark:text-sky-300">${data.totalPoints} / ${data.maxPoints}</div></div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700"><div class="text-[11px] font-bold text-slate-500">Benar · Salah · Kosong</div><div class="font-display font-bold text-base">${data.correctTotal} ✅ · ${data.wrongTotal} ❌ · ${data.emptyCount} ⚪</div></div>
+        <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700"><div class="text-[11px] font-bold text-slate-500">Total XP Diraih</div><div class="font-display font-bold text-lg text-emerald-500">+${data.xpEarned} XP ⭐</div></div>
+      `;
+
+      filterResultReview('all');
+    }
+
+    function filterResultReview(mode) {
+      ['all', 'wrong', 'correct'].forEach(m => {
+        const b = document.getElementById('revFilter-' + m);
+        b.className = m === mode
+          ? 'px-3 py-1 rounded-xl bg-sky-500 text-white font-extrabold'
+          : 'px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold';
+      });
+
+      const filtered = lastResultRecords.filter(r => {
+        if (mode === 'wrong') return r.status !== 'correct';
+        if (mode === 'correct') return r.status === 'correct';
+        return true;
+      });
+
+      document.getElementById('exResReview').innerHTML = filtered.length ? filtered.map((r, fIdx) => {
+        const icon = r.status === 'correct' ? '✅ Benar' : (r.status === 'wrong' ? '❌ Salah' : '⚪ Kosong');
+        const borderCls = r.status === 'correct' ? 'border-emerald-300 dark:border-emerald-800' : 'border-rose-300 dark:border-rose-800';
+        const recIndex = lastResultRecords.indexOf(r);
+        return `
+          <div class="p-3.5 rounded-2xl bg-sky-50/70 dark:bg-slate-800/80 border-2 ${borderCls} space-y-2">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <span class="font-extrabold text-slate-800 dark:text-white">Soal #${r.num} (${r.item.kat} · ${r.item.topik})</span>
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold">${icon} (${r.delta >= 0 ? '+' + r.delta : r.delta} Poin)</span>
+                <button onclick="saveSingleQuestionToNote(${recIndex}, false)" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] font-extrabold">+ Catatan</button>
+              </div>
+            </div>
+            <p class="font-bold text-slate-700 dark:text-slate-200">${escHtml(r.item.q)}</p>
+            <div class="flex flex-wrap gap-3 text-[11px] font-bold">
+              <span>Jawabanmu: <strong class="${r.status === 'correct' ? 'text-emerald-600' : 'text-rose-500'}">${escHtml(r.userAns) || '(Kosong)'}</strong></span>
+              <span>Kunci Jawaban: <strong class="text-emerald-600 dark:text-emerald-400">${escHtml(r.item.ans)}</strong></span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/75 text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong class="text-indigo-600 dark:text-sky-300">Pembahasan:</strong> ${escHtml(r.item.exp)}
+            </div>
+          </div>
+        `;
+      }).join('') : '<div class="p-4 text-center text-slate-400 font-bold">Tidak ada soal pada filter ini.</div>';
+    }
+
+    function saveSingleQuestionToNote(idx, fromDrill) {
+      const rec = fromDrill ? drillState.records[idx] : lastResultRecords[idx];
+      if (!rec) return;
+      db.notes.unshift({
+        cat: 'Catatan Salah',
+        title: `[${rec.item.kat} · ${rec.item.kelas}] ${rec.item.topik}`,
+        body: `Soal: ${rec.item.q}\nKunci: ${rec.item.ans}\n\nPembahasan:\n${rec.item.exp}`
+      });
+      persist();
+      renderNotes();
+      playSfx('correct');
+      showToast('📝 Soal & pembahasan disimpan ke Catatan!');
+    }
+
+    function retryWrongQuestions() {
+      if (!lastWrongQuestions.length) return;
+      startDrillingSession(lastWrongQuestions, `Drilling Ulang Soal Salah (${lastWrongQuestions.length} Soal)`);
+    }
+
+    function closeExamResult() {
+      playSfx('pop');
+      document.getElementById('examResultBox').classList.add('hidden');
+      document.getElementById('examLobby').classList.remove('hidden');
+    }
+
+    // --- ACCOUNT PROFILE MODAL ---
+    function openProfileModal() {
+      playSfx('pop');
+      tempAvatar = db.profile.avatar || '🦉';
+      document.getElementById('pName').value = db.profile.name;
+      document.getElementById('pDay').value = db.profile.day;
+      document.getElementById('pKelas').value = db.profile.kelas;
+      document.getElementById('pKategori').value = db.profile.kategori;
+      document.getElementById('pTrack').value = db.profile.track;
+      renderAvatarPicker();
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+    function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); }
+    function renderAvatarPicker() {
+      document.getElementById('avatarPicker').innerHTML = AVATARS.map(a => `
+        <button type="button" onclick="pickAvatar('${a}')" class="btn-pop text-xl p-1.5 rounded-2xl bg-sky-50 dark:bg-slate-800 ${a===tempAvatar ? 'ring-2 ring-amber-400 bg-amber-100 dark:bg-amber-900/40 scale-110' : ''}">${a}</button>
+      `).join('');
+    }
+    function pickAvatar(a) { playSfx('pop'); tempAvatar = a; renderAvatarPicker(); }
+    function saveProfile() {
+      db.profile.name = document.getElementById('pName').value.trim() || 'Einstein Junior';
+      db.profile.day = Math.min(75, Math.max(1, parseInt(document.getElementById('pDay').value) || 1));
+      db.profile.kelas = document.getElementById('pKelas').value;
+      db.profile.kategori = document.getElementById('pKategori').value;
+      db.profile.track = document.getElementById('pTrack').value;
+      db.profile.avatar = tempAvatar;
+      selDay = db.profile.day;
+      ensurePlanCal(db.profile.kelas, db.profile.kategori);
+      persist(); renderAll(); closeProfileModal();
+      playSfx('correct');
+      showToast(`🦉 Akun ${db.profile.name} (${db.profile.kelas} · ${db.profile.kategori}) disimpan!`);
+    }
+
+    function updateAvatarMood(streak) {
+      const cal = ensurePlanCal();
+      const todayTasks = cal[db.profile.day] || [];
+      const doneCount = todayTasks.filter(t => t.done).length;
+      const allDone = todayTasks.length > 0 && doneCount === todayTasks.length;
+      let badge = '💡', ring = 'ring-amber-400';
+      if (allDone) { badge = '🏆'; ring = 'ring-emerald-400'; }
+      else if (doneCount > 0) { badge = '⚡'; ring = 'ring-sky-400'; }
+
+      ['deskAvatarEmoji','mobAvatarEmoji'].forEach(id => document.getElementById(id).textContent = db.profile.avatar);
+      ['deskMoodBadge','mobMoodBadge'].forEach(id => document.getElementById(id).textContent = badge);
+      ['deskAvatarWrap','mobAvatarWrap'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove('ring-amber-400','ring-sky-400','ring-emerald-400'); el.classList.add(ring);
+      });
+      document.getElementById('deskProfileName').textContent = db.profile.name;
+      document.getElementById('deskRankBadge').textContent = getRank(db.xp);
+      document.getElementById('deskAccountTag').textContent = `${db.profile.kelas} · ${db.profile.kategori}`;
+      document.getElementById('headerMoodLine').textContent = `${db.profile.name} · Hari ${db.profile.day} · ${db.profile.kelas} SD · ${KATEGORI_META[db.profile.kategori].name}`;
+      document.getElementById('streakStatus').textContent = allDone ? '🎉 Semua misi hari ini selesai!' : (doneCount > 0 ? '⚡ Bagus! Selesaikan sisa misi hari ini!' : '✨ Selesaikan 1 misi untuk menyalakan streak!');
+    }
+
+    function switchDesk(id) {
+      playSfx('pop');
+      document.querySelectorAll('.desk').forEach(d => d.classList.add('hidden'));
+      const target = document.getElementById('desk-' + id);
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.dataset.nav === id;
+        b.className = 'nav-btn btn-pop px-3 py-2.5 rounded-2xl text-left text-xs md:text-sm font-bold shrink-0 ' + (active ? 'bg-sky-500 text-white shadow-md shadow-sky-300/50' : 'text-slate-700 dark:text-slate-200 hover:bg-sky-50 dark:hover:bg-slate-800');
+      });
+      const names = {
+        front: 'Beranda Project Einstein',
+        exam: '🎯 Ujian Resmi & Drilling (Max 50 Soal)',
+        kurs: '📚 Materi & Rumus Olimpiade SD',
+        lab: '🧮 Papan Coretan & Kalkulator Skor',
+        calendar: `📅 Jadwal 75 Hari (${db.profile.kelas} · ${db.profile.kategori})`,
+        vocab: '🗂️ Kartu Rumus & Trik Cepat',
+        notes: '📝 Catatan Olimpiade'
+      };
+      document.getElementById('deskTitle').textContent = names[id] || 'Project Einstein';
+      if (id === 'calendar') renderCal();
+    }
+
+    // --- MATERI & RUMUS DESK ---
+    function renderKursDesk() {
+      const fKelas = document.getElementById('kursFilterKelas').value;
+      const fKat = document.getElementById('kursFilterKat').value;
+      const list = getFilteredMateri(fKelas, fKat);
+
+      document.getElementById('kursMetaBox').innerHTML = `
+        <div class="p-3 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700"><div class="text-slate-500 font-bold">Kelas Akun</div><div class="font-display font-bold text-sm text-sky-700 dark:text-sky-300 mt-0.5">${db.profile.kelas} SD</div></div>
+        <div class="p-3 rounded-2xl bg-amber-50 dark:bg-slate-800 border border-amber-200 dark:border-slate-700"><div class="text-slate-500 font-bold">Kategori Aktif</div><div class="font-display font-bold text-sm text-amber-700 dark:text-amber-300 mt-0.5">${KATEGORI_META[db.profile.kategori].short}</div></div>
+        <div class="p-3 rounded-2xl bg-indigo-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700"><div class="text-slate-500 font-bold">Bank Soal Siap</div><div class="font-display font-bold text-sm text-indigo-600 dark:text-indigo-300 mt-0.5">${QUESTION_BANK.length} Soal HOTS</div></div>
+        <div class="p-3 rounded-2xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700"><div class="text-slate-500 font-bold">Modul Ditampilkan</div><div class="font-display font-bold text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">${list.length} Modul Inti</div></div>
+      `;
+
+      document.getElementById('kursSyllabusList').innerHTML = list.map(m => `
+        <button onclick="openLesson('${m.id}')" class="btn-pop text-left p-4 rounded-3xl bg-gradient-to-br from-white to-sky-50 dark:from-slate-800 dark:to-slate-800/70 border-2 border-sky-200 dark:border-slate-700 hover:border-amber-400 shadow-sm">
+          <div class="flex justify-between items-center gap-2">
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">${m.kat} · ${m.kelas}</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-slate-900 text-sky-600 dark:text-sky-300">${m.sub}</span>
+          </div>
+          <div class="font-display font-bold text-base mt-2 text-slate-800 dark:text-white">${escHtml(m.title)}</div>
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">${escHtml(m.summary)}</div>
+          <div class="text-xs font-extrabold text-sky-600 dark:text-sky-400 mt-2.5">Pelajari Rumus & Kuis →</div>
+        </button>
+      `).join('');
+    }
+
+    // --- LESSON QUEST MODAL ---
+    function switchLessonTab(tab) {
+      playSfx('pop');
+      ['concept', 'cards', 'quiz'].forEach(t => {
+        document.getElementById('lpanel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('ltab-' + t).className = 'py-2 px-2 rounded-xl transition ' + (t === tab ? 'bg-sky-500 text-white shadow' : 'text-slate-500 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-slate-700');
+      });
+    }
+    function renderLessonPoints() {
+      if (!activeLesson) return;
+      const mastered = db.lessonMastery[activeLesson.id] || [];
+      document.getElementById('lMasteryCount').textContent = `${mastered.length}/${activeLesson.points.length} Paham`;
+      document.getElementById('lPoints').innerHTML = activeLesson.points.map((p, idx) => {
+        const ok = mastered.includes(idx);
+        return `
+          <button type="button" onclick="togglePointMastery(${idx})" class="w-full text-left p-3 rounded-2xl border-2 transition flex items-start gap-2.5 ${ok ? 'bg-emerald-100/80 dark:bg-emerald-900/30 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300 font-bold' : 'bg-white/80 dark:bg-slate-800/70 border-amber-100 dark:border-slate-700 hover:border-amber-400'}">
+            <span class="mt-0.5 text-base">${ok ? '✅' : '💡'}</span>
+            <span>${escHtml(p)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+    function togglePointMastery(idx) {
+      const list = db.lessonMastery[activeLesson.id] || [];
+      const pos = list.indexOf(idx);
+      if (pos >= 0) { list.splice(pos, 1); playSfx('pop'); }
+      else { list.push(idx); playSfx('correct'); }
+      db.lessonMastery[activeLesson.id] = list; persist(); renderLessonPoints(); renderAll();
+    }
+    function checkLessonQuiz(optIdx) {
+      if (!activeLesson || !activeLesson.quiz) return;
+      const chosen = activeLesson.quiz.opts[optIdx];
+      const ok = chosen === activeLesson.quiz.ans;
+      const fb = document.getElementById('lQuizFeedback');
+      if (ok) {
+        fb.textContent = '🏆 TEPAT SEKALI! Jawabanmu benar (+10 XP)!';
+        fb.className = 'font-extrabold text-sm text-emerald-600 dark:text-emerald-400';
+        addXp(10, true);
+        persist();
+        document.getElementById('xpBadge').textContent = '⭐ ' + db.xp + ' XP';
+      } else {
+        fb.textContent = '😅 Belum tepat, coba hitung lagi yuk!';
+        fb.className = 'font-extrabold text-sm text-rose-500';
+        playSfx('wrong');
+      }
+    }
+    function renderLessonCard() {
+      if (!lessonCards.length) return;
+      lqIdx = (lqIdx + lessonCards.length) % lessonCards.length;
+      const c = lessonCards[lqIdx];
+      document.getElementById('lqCardCounter').textContent = `Kartu ${lqIdx + 1} / ${lessonCards.length}`;
+      document.getElementById('lqFrontText').textContent = c.front;
+      document.getElementById('lqBackText').textContent = c.back;
+      document.getElementById('lqFlipInner').classList.toggle('is-flipped', lqFlipped);
+    }
+    function flipLessonCard() { playSfx('flip'); lqFlipped = !lqFlipped; renderLessonCard(); }
+    function moveLessonCard(step) { playSfx('pop'); lqFlipped = false; lqIdx += step; renderLessonCard(); }
+    function addLessonCardToVocab() {
+      if (!lessonCards.length || !activeLesson) return;
+      const c = lessonCards[lqIdx];
+      db.vocab.unshift({ kat: activeLesson.kat, word: c.front, mean: c.back });
+      persist(); renderVocab(); playSfx('correct');
+      showToast('🗂️ Disimpan ke koleksi Kartu Rumus!');
+    }
+
+    function openLesson(id, day = null, taskIdx = null) {
+      playSfx('pop');
+      const mod = MATERI_BANK.find(m => m.id === id) || MATERI_BANK[0];
+      activeLesson = mod;
+      activeMissionRef = (day !== null && taskIdx !== null) ? { day, taskIdx } : null;
+
+      document.getElementById('lBadge').textContent = `${mod.kat} · ${mod.kelas} · ${mod.sub}`;
+      document.getElementById('lTitle').textContent = mod.title;
+      document.getElementById('lSummary').textContent = mod.summary;
+      document.getElementById('lExampleBox').textContent = mod.example;
+      renderLessonPoints();
+
+      const qz = mod.quiz;
+      document.getElementById('lQuizQ').textContent = qz.q;
+      document.getElementById('lQuizFeedback').textContent = '';
+      document.getElementById('lQuizOpts').innerHTML = qz.opts.map((o, idx) => `
+        <button type="button" onclick="checkLessonQuiz(${idx})" class="btn-pop p-3 rounded-2xl bg-white dark:bg-cardbg border-2 border-purple-200 dark:border-purple-700 hover:border-purple-500 text-xs font-extrabold">${escHtml(o)}</button>
+      `).join('');
+
+      lessonCards = mod.cards || [{ front: mod.title, back: mod.summary }];
+      lqIdx = 0; lqFlipped = false; renderLessonCard();
+
+      document.getElementById('lCompleteBtn').classList.toggle('hidden', !activeMissionRef);
+      switchLessonTab('concept');
+      document.getElementById('lessonModal').classList.remove('hidden');
+    }
+
+    function completeLessonMission() {
+      if (activeMissionRef) {
+        const cal = ensurePlanCal();
+        const t = cal[activeMissionRef.day][activeMissionRef.taskIdx];
+        if (t && !t.done) {
+          t.done = true;
+          addXp(20, true);
+          persist(); renderAll();
+          showToast('🎉 Misi selesai! +20 XP!');
+        }
+      }
+      closeLesson();
+    }
+    function saveLessonToNotes() {
+      if (!activeLesson) return;
+      db.notes.unshift({
+        cat: activeLesson.kat.includes('S') ? 'Sains / IPA (OSN/KSNR)' : 'Matematika (OSN/KMNR)',
+        title: `[${activeLesson.kat} · ${activeLesson.kelas}] ${activeLesson.title}`,
+        body: '• ' + activeLesson.points.join('\n• ') + '\n\n' + activeLesson.example
+      });
+      persist(); renderNotes(); playSfx('correct');
+      showToast('📝 Materi disimpan ke Catatan!');
+    }
+    function closeLesson() { document.getElementById('lessonModal').classList.add('hidden'); }
+
+    function toggleTheme() {
+      playSfx('pop');
+      db.dark = !db.dark;
+      document.documentElement.classList.toggle('dark', db.dark);
+      document.getElementById('themeBtn').textContent = db.dark ? '☀️ Cerah' : '🌙 Malam';
+      persist();
+    }
+    function toggleLowEnergy() {
+      playSfx('pop');
+      db.lowEnergy = !db.lowEnergy;
+      persist(); renderAll();
+    }
+    function toggleTask(day, idx) {
+      const cal = ensurePlanCal();
+      const t = cal[day][idx]; t.done = !t.done;
+      if (t.done) addXp(15, true); else { db.xp = Math.max(0, db.xp - 15); playSfx('pop'); }
+      persist(); renderAll();
+    }
+    function launchTask(day, idx) {
+      const cal = ensurePlanCal();
+      const t = cal[day][idx] || {};
+      if (t.action === 'drill') {
+        switchDesk('exam');
+        setExamSubTab('drilling');
+        syncDrillSlider(10);
+        return;
+      }
+      openLesson(t.materiId || MATERI_BANK[0].id, day, idx);
+    }
+
+    // --- RENDER ALL ---
+    function renderAll() {
+      const kelas = db.profile.kelas;
+      const kat = db.profile.kategori;
+      const meta = KATEGORI_META[kat];
+      const cal = ensurePlanCal(kelas, kat);
+
+      document.documentElement.classList.toggle('dark', db.dark);
+      document.getElementById('themeBtn').textContent = db.dark ? '☀️ Cerah' : '🌙 Malam';
+      document.getElementById('sfxBtn').textContent = '🔔 SFX: ' + (db.sfx ? 'ON' : 'OFF');
+      document.getElementById('xpBadge').textContent = '⭐ ' + db.xp + ' XP';
+      document.getElementById('energyBtn').textContent = 'Mode Santai: ' + (db.lowEnergy ? 'ON (1 Misi)' : 'OFF');
+      document.getElementById('modePill').textContent = db.lowEnergy ? '☕ Mode Santai (1 Misi)' : db.profile.track;
+
+      document.getElementById('quickKelas').value = kelas;
+      document.getElementById('quickKategori').value = kat;
+      document.getElementById('quickTrack').value = db.profile.track;
+      document.getElementById('quickFormatPill').textContent = `${meta.short}: ${meta.totalQuestions} Soal · ${meta.durationMin} Menit`;
+
+      // Sync default selectors in Drilling & Santuy & Kurs
+      document.getElementById('drillKelas').value = kelas;
+      document.getElementById('drillKat').value = kat;
+      document.getElementById('santuyKelas').value = kelas;
+      document.getElementById('santuyKat').value = kat;
+      document.getElementById('kursFilterKelas').value = kelas;
+      document.getElementById('kursFilterKat').value = kat;
+
+      document.getElementById('streakLvlTag').textContent = kelas;
+      document.getElementById('activeProgLabel').textContent = `⭐ PROGRES ${kat} (${kelas})`;
+      document.getElementById('frontExamBannerTitle').textContent = `${meta.name} (${kelas}) — ${meta.totalQuestions} Soal`;
+      document.getElementById('frontExamBannerRule').textContent = meta.ruleSummary;
+      document.getElementById('missionTitle').textContent = `🚀 Misi Hari ${db.profile.day} · ${kelas} · ${kat}`;
+      document.getElementById('heatmapTitle').textContent = `🌟 Peta Bintang 75 Hari (${kelas} · ${kat})`;
+      document.getElementById('calPlanTitle').textContent = `📅 Jadwal Latihan 75 Hari (${kelas} · ${meta.short})`;
+
+      let streak = 0, lvlAll = 0, lvlOk = 0;
+      for (let d = 1; d <= 75; d++) {
+        const list = cal[d] || [];
+        if (list.some(x => x.done)) streak++;
+        list.forEach(x => { lvlAll++; if (x.done) lvlOk++; });
+      }
+
+      let totalPts = 0, masteredPts = 0;
+      MATERI_BANK.forEach(m => {
+        totalPts += m.points.length;
+        masteredPts += (db.lessonMastery[m.id] || []).length;
+      });
+
+      document.getElementById('streakVal').textContent = streak + ' Hari';
+      const lPct = lvlAll ? Math.round((lvlOk / lvlAll) * 100) : 0;
+      const aPct = totalPts ? Math.round((masteredPts / totalPts) * 100) : 0;
+      document.getElementById('lvlPct').textContent = lPct + '%';
+      document.getElementById('lvlBar').style.width = lPct + '%';
+      document.getElementById('allPct').textContent = aPct + '%';
+      document.getElementById('allBar').style.width = aPct + '%';
+      updateAvatarMood(streak);
+
+      const tasks = cal[db.profile.day] || [];
+      const shown = db.lowEnergy ? tasks.slice(0, 1) : tasks;
+      document.getElementById('missionList').innerHTML = shown.map((t, i) => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border-2 transition ${t.done ? 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800' : 'bg-sky-50/70 dark:bg-slate-800/70 border-sky-100 dark:border-slate-700'}">
+          <label class="flex items-center gap-2.5 cursor-pointer font-bold">
+            <input type="checkbox" class="w-5 h-5 accent-emerald-500 rounded cursor-pointer" ${t.done ? 'checked' : ''} onchange="toggleTask(${db.profile.day},${i})" />
+            <span class="${t.done ? 'line-through text-slate-400' : ''}">${escHtml(t.text)}</span>
+          </label>
+          <button onclick="launchTask(${db.profile.day},${i})" class="btn-pop px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-900 text-xs font-extrabold border-b-2 border-amber-600 shrink-0">Mulai 🚀</button>
+        </div>
+      `).join('');
+
+      const hm = document.getElementById('heatmapGrid'); hm.innerHTML = '';
+      for (let d = 1; d <= 75; d++) {
+        const list = cal[d] || [], ok = list.filter(x => x.done).length;
+        let bg = 'bg-sky-100 dark:bg-slate-800 text-slate-500';
+        if (ok > 0 && ok === list.length) bg = 'bg-emerald-400 text-white font-extrabold shadow-sm';
+        else if (ok > 0) bg = 'bg-amber-400 text-slate-900 font-extrabold shadow-sm';
+        const cell = document.createElement('button');
+        cell.className = `btn-pop h-8 rounded-xl text-[11px] font-bold ${bg}`; cell.textContent = ok > 0 && ok === list.length ? '⭐' : d;
+        cell.title = `Hari ${d}: ${ok}/${list.length} selesai`;
+        cell.onclick = () => { selDay = d; switchDesk('calendar'); };
+        hm.appendChild(cell);
+      }
+
+      document.getElementById('examHistoryList').innerHTML = db.examHistory.length
+        ? db.examHistory.map(h => `<div class="p-3 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-100 dark:border-slate-700 flex flex-wrap justify-between gap-2"><span><strong>${escHtml(h.name)}</strong> (${escHtml(h.mode)}) · ${h.date}</span><span class="font-extrabold text-emerald-600 dark:text-emerald-400">${escHtml(h.result)}</span></div>`).join('')
+        : 'Belum ada riwayat latihan. Yuk mulai simulasi atau drilling!';
+
+      renderOfficialFormatsGrid();
+      renderKursDesk();
+      renderLabSymbols();
+      renderMocks();
+      renderVocab();
+      renderNotes();
+      renderCal();
+    }
+
+    // --- LAB CORETAN & OLYMPIAD SCORE CALCULATOR ---
+    function renderLabSymbols() {
+      const syms = ['×', '÷', '√', 'π', '²', '³', '°', '≠', '≤', '≥', '½', '¼', '¾', '→', '∴'];
+      document.getElementById('symbolBtns').innerHTML = syms.map(s => `
+        <button onclick="insertSym('${s}')" class="btn-pop px-3 py-1.5 rounded-xl bg-indigo-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 font-display font-bold text-sm border border-indigo-200 dark:border-slate-700">${s}</button>
+      `).join('');
+    }
+    function insertSym(s) {
+      playSfx('pop');
+      const box = document.getElementById('scratchBox');
+      box.value += s;
+      box.focus();
+    }
+    function saveScratchToNotes() {
+      const txt = document.getElementById('scratchBox').value.trim();
+      if (!txt) return showToast('Tulis coretan dulu ya!');
+      db.notes.unshift({ cat: 'Trik Cepat', title: `Coretan Hitungan (${new Date().toLocaleDateString('id-ID')})`, body: txt });
+      persist(); renderNotes(); playSfx('correct');
+      showToast('📝 Coretan disimpan ke Catatan!');
+    }
+
+    function saveOlympiadCalc() {
+      const fmt = document.getElementById('calcFormat').value;
+      const pgOk = parseInt(document.getElementById('cPgOk').value) || 0;
+      const pgBad = parseInt(document.getElementById('cPgBad').value) || 0;
+      const empty = parseInt(document.getElementById('cEmpty').value) || 0;
+      const shortOk = parseInt(document.getElementById('cShortOk').value) || 0;
+      const meta = KATEGORI_META[fmt];
+
+      const totalScore = (pgOk * 4) + (pgBad * -1) + (empty * 0) + (shortOk * 5);
+      const maxScore = (meta.pgCount * 4) + (meta.shortCount * 5);
+      const pct = maxScore > 0 ? Math.max(0, Math.round((totalScore / maxScore) * 100)) : 0;
+      const medal = getOlympiadMedal(pct);
+
+      db.mocks.unshift({
+        date: new Date().toLocaleDateString('id-ID'),
+        fmt,
+        detail: `PG ${pgOk}B/${pgBad}S/${empty}K${meta.shortCount > 0 ? ` · Isian ${shortOk}B` : ''}`,
+        totalScore,
+        maxScore,
+        medal: medal.short
+      });
+      addXp(15, pct >= 70);
+      persist(); renderAll();
+      showToast(`🏅 Skor ${fmt}: ${totalScore}/${maxScore} Poin tersimpan!`);
+    }
+
+    function renderMocks() {
+      document.getElementById('mockHistory').innerHTML = db.mocks.length
+        ? db.mocks.map(m => `<div class="p-3 rounded-2xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 flex flex-wrap justify-between gap-2"><span><strong>[${m.fmt}] ${m.totalScore} / ${m.maxScore} Poin</strong> · ${m.date} · ${m.detail}</span><span class="font-extrabold text-emerald-600 dark:text-emerald-400">${m.medal}</span></div>`).join('')
+        : '<div class="text-slate-400 font-semibold">Belum ada perhitungan skor yang disimpan.</div>';
+    }
+
+    // --- CALENDAR 75H ---
+    function renderCal() {
+      const cal = ensurePlanCal();
+      const grid = document.getElementById('calButtons'); grid.innerHTML = '';
+      for (let d = 1; d <= 75; d++) {
+        const list = cal[d] || [], ok = list.filter(x => x.done).length;
+        let cls = 'bg-sky-50 dark:bg-slate-800 border-sky-200 dark:border-slate-700';
+        if (ok > 0 && ok === list.length) cls = 'bg-emerald-400 text-white border-emerald-500';
+        else if (ok > 0) cls = 'bg-amber-300 text-slate-900 border-amber-400';
+        const b = document.createElement('button');
+        b.className = `btn-pop p-2 rounded-2xl border-2 text-xs font-extrabold ${cls} ${d===selDay ? 'ring-2 ring-pink-500 scale-105' : ''}`;
+        b.textContent = 'H' + d; b.onclick = () => { playSfx('pop'); selDay = d; renderCal(); };
+        grid.appendChild(b);
+      }
+      document.getElementById('calDayHeading').textContent = `📅 Misi Hari ${selDay} · ${db.profile.kelas} · ${db.profile.kategori}`;
+      document.getElementById('calDayTasks').innerHTML = (cal[selDay]||[]).map((t, i) => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-sky-50/70 dark:bg-slate-800/70 border border-sky-100 dark:border-slate-700">
+          <label class="flex items-center gap-2 cursor-pointer font-bold">
+            <input type="checkbox" class="w-4 h-4 accent-emerald-500" ${t.done ? 'checked' : ''} onchange="toggleTask(${selDay},${i})" />
+            <span class="${t.done ? 'line-through text-slate-400' : ''}">${escHtml(t.text)}</span>
+          </label>
+          <button onclick="launchTask(${selDay},${i})" class="text-xs text-sky-600 dark:text-sky-400 font-extrabold shrink-0">Buka →</button>
+        </div>
+      `).join('');
+    }
+    function addCalTask() {
+      const inp = document.getElementById('customTaskIn'); if (!inp.value.trim()) return;
+      const cal = ensurePlanCal();
+      cal[selDay].push({ text: `[${db.profile.kelas} · ${db.profile.kategori}] ✨ ${inp.value.trim()}`, done: false, materiId: MATERI_BANK[0].id });
+      inp.value = ''; persist(); renderAll(); playSfx('correct');
+      showToast('✅ Tugas baru ditambahkan!');
+    }
+
+    // --- KARTU RUMUS FLASHCARDS ---
+    function toggleVocabDirection() {
+      playSfx('pop');
+      vocabReverse = !vocabReverse; flipped = false;
+      document.getElementById('vocabDirBtn').textContent = vocabReverse ? '⇄ Rumus → Konsep' : '⇄ Konsep → Rumus';
+      renderVocab();
+    }
+    function getFilteredVocab() {
+      const f = document.getElementById('vocabFilterKat').value;
+      return db.vocab.map((v, idx) => ({ ...v, _idx: idx })).filter(v => f === 'ALL' || v.kat === f);
+    }
+    function renderVocab() {
+      const list = getFilteredVocab();
+      if (!list.length) {
+        document.getElementById('cardLvlBadge').textContent = document.getElementById('vocabFilterKat').value;
+        document.getElementById('cardFront').textContent = 'Belum ada kartu di kategori ini';
+        document.getElementById('cardBack').textContent = '';
+        document.getElementById('vocabFlipInner').classList.remove('is-flipped');
+        document.getElementById('cardCounter').textContent = '0 / 0';
+        document.getElementById('vocabDeckList').innerHTML = '<div class="text-xs text-slate-400">Tambahkan kartu baru atau ubah filter kategori.</div>';
+        return;
+      }
+      cIdx = (cIdx + list.length) % list.length;
+      const c = list[cIdx];
+      document.getElementById('cardLvlBadge').textContent = c.kat;
+      document.getElementById('cardFrontTag').textContent = vocabReverse ? 'Rumus & Trik Cepat' : 'Konsep / Pertanyaan';
+      document.getElementById('cardBackTag').textContent = vocabReverse ? 'Konsep / Pertanyaan' : 'Rumus & Trik Cepat';
+      document.getElementById('cardFront').textContent = vocabReverse ? c.mean : c.word;
+      document.getElementById('cardBack').textContent = vocabReverse ? c.word : c.mean;
+      document.getElementById('vocabFlipInner').classList.toggle('is-flipped', flipped);
+      document.getElementById('cardCounter').textContent = `${cIdx+1} / ${list.length}`;
+      document.getElementById('vocabDeckList').innerHTML = list.map(v => `
+        <div class="flex justify-between items-center p-2.5 rounded-2xl bg-sky-50/70 dark:bg-slate-800/70 border border-sky-100 dark:border-slate-700">
+          <div><span class="text-xs font-extrabold text-amber-600 dark:text-amber-400">[${v.kat}]</span> <strong>${escHtml(v.word)}</strong> — <span class="text-slate-500 dark:text-slate-400 text-xs">${escHtml(v.mean)}</span></div>
+          <button onclick="delCard(${v._idx})" class="text-sm font-bold text-rose-500 px-2 hover:scale-125 transition">×</button>
+        </div>
+      `).join('');
+    }
+    function flipCard() { playSfx('flip'); flipped = !flipped; renderVocab(); }
+    function moveCard(step) { playSfx('pop'); flipped = false; cIdx += step; renderVocab(); }
+    function addCard() {
+      const kat = document.getElementById('newVKat').value, word = document.getElementById('newVWord').value.trim(), mean = document.getElementById('newVMean').value.trim();
+      if (!word || !mean) { playSfx('wrong'); return showToast('Isi konsep dan rumusnya dulu ya!'); }
+      db.vocab.unshift({ kat, word, mean }); document.getElementById('newVWord').value = ''; document.getElementById('newVMean').value = '';
+      cIdx = 0; flipped = false; addXp(5, false); persist(); renderAll();
+      showToast(`🗂️ Kartu rumus (${kat}) disimpan!`);
+    }
+    function delCard(i) { playSfx('pop'); db.vocab.splice(i, 1); persist(); renderVocab(); }
+
+    // --- NOTES ---
+    function saveNote() {
+      const cat = document.getElementById('noteCat').value, title = document.getElementById('noteTitle').value.trim(), body = document.getElementById('noteBody').value.trim();
+      if (!title || !body) { playSfx('wrong'); return showToast('Isi judul dan isi catatannya dulu ya!'); }
+      db.notes.unshift({ cat, title, body }); document.getElementById('noteTitle').value = ''; document.getElementById('noteBody').value = '';
+      persist(); renderNotes(); playSfx('correct'); showToast('📝 Catatan tersimpan!');
+    }
+    function renderNotes() {
+      const f = document.getElementById('noteFilter').value;
+      document.getElementById('notesContainer').innerHTML = db.notes.filter(n => f === 'All' || n.cat === f).map(n => `
+        <div class="p-3.5 rounded-2xl bg-sky-50/80 dark:bg-slate-800/80 border border-sky-200 dark:border-slate-700">
+          <div class="flex justify-between text-xs mb-1.5"><strong class="text-sm text-sky-800 dark:text-sky-200">${escHtml(n.title)}</strong><span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-extrabold">${escHtml(n.cat)}</span></div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-wrap leading-relaxed">${escHtml(n.body)}</p>
+        </div>
+      `).join('');
+    }
+
+    // --- BACKUP & RESTORE ---
+    function exportData() {
+      playSfx('pop');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type:'application/json' }));
+      a.download = `project-einstein-${db.profile.kelas.replace(/\s+/g,'')}-${db.profile.kategori}.json`; a.click();
+    }
+    function importData(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          db = JSON.parse(ev.target.result);
+          ensurePlanCal();
+          persist(); renderAll(); playSfx('win'); launchConfetti();
+          showToast('🎉 Data backup Project Einstein berhasil dipulihkan!');
+        } catch { playSfx('wrong'); alert('File JSON tidak valid.'); }
+      };
+      r.readAsText(f);
+    }
+
+    // Init
+    renderAll();
+    spinLuckyFact();
+  </script>
+</body>
+</html>
+```
